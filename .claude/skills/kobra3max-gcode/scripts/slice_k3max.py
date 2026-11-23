@@ -88,8 +88,9 @@ def orient(T, mode):
     return best[2], best[1]
 
 
-def write_stl(T, path):
-    T = T - T.reshape(-1, 3).min(0)
+def write_stl(T, path, keep_position=False):
+    if not keep_position:
+        T = T - T.reshape(-1, 3).min(0)
     N = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
     N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-12
     rec = np.zeros(len(T), dtype=np.dtype([('n', '<3f4'), ('v', '<9f4'), ('a', '<u2')]))
@@ -100,6 +101,30 @@ def write_stl(T, path):
         f.write(struct.pack('<I', len(T)))
         f.write(rec.tobytes())
     return T
+
+
+def grid_copies(T, n, gap, work):
+    """Grava n copias de T em grade centralizada na mesa; devolve os caminhos dos STLs."""
+    dx, dy = np.ptp(T[:, :, 0]), np.ptp(T[:, :, 1])
+    margin = 20  # brim + skirt em volta do conjunto
+    best = None
+    for cols in range(1, n + 1):
+        rows = -(-n // cols)
+        w, h = cols * dx + (cols - 1) * gap, rows * dy + (rows - 1) * gap
+        if w <= BED_X - margin and h <= BED_Y - margin and (best is None or max(w, h) < best[0]):
+            best = (max(w, h), cols, rows, w, h)
+    if best is None:
+        sys.exit(f'ERRO: {n} pecas nao cabem na mesa da Kobra 3 Max ({BED_X}x{BED_Y} mm).')
+    _, cols, rows, w, h = best
+    x0, y0 = (BED_X - w) / 2, (BED_Y - h) / 2
+    paths = []
+    for i in range(n):
+        r, c = divmod(i, cols)
+        U = T - T.reshape(-1, 3).min(0) + [x0 + c * (dx + gap), y0 + r * (dy + gap), 0]
+        p = os.path.join(work, f'peca_{i + 1}.stl')
+        write_stl(U, p, keep_position=True)
+        paths.append(p)
+    return paths
 
 
 def thumbnail_png(T, w, h):
@@ -352,8 +377,11 @@ def main():
     cmd = ['prusa-slicer', '--export-gcode', '--load', ini_path, '--center', f'{BED_X / 2},{BED_Y / 2}',
            '--output', raw_path, stl]
     if args.copies > 1:
-        # distancia entre pecas = 2x brim + 5 mm, para os brims nao se fundirem
-        cmd[2:2] = ['--duplicate', str(args.copies), '--duplicate-distance', str(2 * args.brim + 5)]
+        # grade centralizada feita aqui: o --duplicate do PrusaSlicer enfileira as
+        # pecas numa linha e pode passar da mesa
+        stls = grid_copies(T, args.copies, 2 * args.brim + 5, work)
+        cmd = ['prusa-slicer', '--export-gcode', '--load', ini_path, '--merge', '--dont-arrange',
+               '--output', raw_path] + stls
     if shutil.which('xvfb-run'):
         cmd = ['xvfb-run', '-a'] + cmd
     r = subprocess.run(cmd, capture_output=True, text=True)
