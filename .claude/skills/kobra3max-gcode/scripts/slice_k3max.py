@@ -331,6 +331,7 @@ def main():
     ap.add_argument('--bed-temp', type=int)
     ap.add_argument('--colour', default='#FFFFFF', help='cor do filamento em hex, ex. #000000')
     ap.add_argument('--orient', choices=['auto'] + list(ROTATIONS), default='auto')
+    ap.add_argument('--copies', type=int, default=1, help='quantidade de pecas na mesma mesa')
     args = ap.parse_args()
     if not shutil.which('prusa-slicer'):
         sys.exit('ERRO: prusa-slicer nao instalado (apt-get install -y prusa-slicer xvfb).')
@@ -350,6 +351,9 @@ def main():
     raw_path = os.path.join(work, 'raw.gcode')
     cmd = ['prusa-slicer', '--export-gcode', '--load', ini_path, '--center', f'{BED_X / 2},{BED_Y / 2}',
            '--output', raw_path, stl]
+    if args.copies > 1:
+        # distancia entre pecas = 2x brim + 5 mm, para os brims nao se fundirem
+        cmd[2:2] = ['--duplicate', str(args.copies), '--duplicate-distance', str(2 * args.brim + 5)]
     if shutil.which('xvfb-run'):
         cmd = ['xvfb-run', '-a'] + cmd
     r = subprocess.run(cmd, capture_output=True, text=True)

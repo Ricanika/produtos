@@ -37,7 +37,8 @@ home, nivela e limpa o bico, seguido de `T0`: sem ele o firmware fica preso em
    Opções: `--filament PETG|PLA`, `--infill 20`, `--walls 3`, `--layer 0.2`,
    `--brim 5` (0 desliga), `--supports auto|on|off`, `--nozzle-temp`,
    `--nozzle-temp0` (1ª camada), `--bed-temp`,
-   `--orient auto|none|x90|x-90|y90|y-90|x180`.
+   `--orient auto|none|x90|x-90|y90|y-90|x180`, `--copies N` (N peças na
+   mesma mesa, com folga de 2× brim + 5 mm), `--colour #RRGGBB`.
 3. Leia o JSON impresso e confira:
    - `orientacao` / `tamanho_mm`: a orientação automática escolhe a face com
      mais apoio e menor altura. Se a peça ficou em pé ou de cabeça para baixo
