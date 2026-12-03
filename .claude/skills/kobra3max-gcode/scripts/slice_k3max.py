@@ -200,8 +200,13 @@ def build_config(args, use_supports):
     density = first(f.get('filament_density', '1.24'))
     retract = first(m.get('retraction_length', '0.8'))
     zhop = first(m.get('z_hop', '0.4'))
-    start = ('G9111 bedTemp=[first_layer_bed_temperature] extruderTemp=[first_layer_temperature]\n'
+    # O Anycubic Slicer Next (OrcaSlicer) emite M190/M104 antes do start gcode e
+    # M109 depois, porque o G9111 nao manda aquecer; sem eles a impressora fica parada.
+    start = ('M190 S[first_layer_bed_temperature]\n'
+             'M104 S[first_layer_temperature]\n'
+             'G9111 bedTemp=[first_layer_bed_temperature] extruderTemp=[first_layer_temperature]\n'
              'M117\n'
+             'M109 S[first_layer_temperature]\n'
              '; print_bed_min = 0,0\n; print_bed_max = 426,420\n; print_bed_size = 426,420\n'
              '; first_layer_print_min = {first_layer_print_min[0]},{first_layer_print_min[1]}\n'
              '; first_layer_print_max = {first_layer_print_max[0]},{first_layer_print_max[1]}\n'
@@ -270,7 +275,7 @@ TYPE_NAMES = {'Skirt/Brim': 'Skirt', 'Perimeter': 'Inner wall', 'External perime
               'Support material interface': 'Support interface'}
 
 
-def to_anycubic(raw, full, T, model_name):
+def to_anycubic(raw, full, T, model_name, t0=True):
     body = raw.split('\n')
     stats, out_body, layers = {}, [], 0
     in_cfg = False
@@ -295,7 +300,7 @@ def to_anycubic(raw, full, T, model_name):
         elif line == '; Filament gcode':
             # sem um T0 inicial o firmware fica preso em "analisando"
             # (OrcaSlicer issues #12444 e #12952)
-            out_body += ['; filament start gcode', 'T0']
+            out_body += ['; filament start gcode'] + (['T0'] if t0 else [])
             continue
         out_body.append(line)
         if line == ';LAYER_CHANGE':
@@ -357,6 +362,7 @@ def main():
     ap.add_argument('--colour', default='#FFFFFF', help='cor do filamento em hex, ex. #000000')
     ap.add_argument('--orient', choices=['auto'] + list(ROTATIONS), default='auto')
     ap.add_argument('--copies', type=int, default=1, help='quantidade de pecas na mesma mesa')
+    ap.add_argument('--no-t0', action='store_true', help='nao grava T0 (impressora sem ACE Pro)')
     args = ap.parse_args()
     if not shutil.which('prusa-slicer'):
         sys.exit('ERRO: prusa-slicer nao instalado (apt-get install -y prusa-slicer xvfb).')
@@ -390,7 +396,7 @@ def main():
 
     name = os.path.splitext(os.path.basename(args.model))[0]
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(args.model)), f'{name}_K3Max_{args.filament}.gcode')
-    text, info = to_anycubic(open(raw_path).read(), full, T, name)
+    text, info = to_anycubic(open(raw_path).read(), full, T, name, t0=not args.no_t0)
     with open(out, 'w', newline='\n') as fh:
         fh.write(text)
     warn = [l for l in (r.stdout + r.stderr).splitlines() if 'warning' in l.lower() or 'consider' in l.lower()]

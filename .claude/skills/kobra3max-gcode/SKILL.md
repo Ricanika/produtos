@@ -17,9 +17,11 @@ Arquivos do PrusaSlicer, Cura etc. são recusados pela Kobra 3 Max com
 `; Z_HEIGHT` e um `CONFIG_BLOCK` com o perfil da máquina. O script fatia com o
 PrusaSlicer usando os valores do **perfil oficial da Kobra 3 Max**
 (`profiles/*.json`, extraídos do Anycubic Slicer Next 2.0.0.6) e reescreve o
-arquivo nesse formato. O início usa o macro oficial `G9111`, que aquece, faz o
-home, nivela e limpa o bico, seguido de `T0`: sem ele o firmware fica preso em
-"analisando" (OrcaSlicer issues #12444 e #12952).
+arquivo nesse formato. O início manda aquecer (`M190` mesa, `M104` bico), roda o
+macro oficial `G9111` (home, nivelamento, limpeza do bico), espera o bico
+(`M109`) e grava `T0`: sem `T0` o firmware fica preso em "analisando"
+(OrcaSlicer issues #12444 e #12952). O `G9111` sozinho não aquece; sem os
+`M190/M104/M109` a impressora fica parada.
 
 ## Passos
 
@@ -38,7 +40,8 @@ home, nivela e limpa o bico, seguido de `T0`: sem ele o firmware fica preso em
    `--brim 5` (0 desliga), `--supports auto|on|off`, `--nozzle-temp`,
    `--nozzle-temp0` (1ª camada), `--bed-temp`,
    `--orient auto|none|x90|x-90|y90|y-90|x180`, `--copies N` (N peças na
-   mesma mesa, com folga de 2× brim + 5 mm), `--colour #RRGGBB`.
+   mesma mesa, em grade centralizada), `--colour #RRGGBB`, `--no-t0` (sem
+   `T0`, para impressora sem ACE Pro).
 3. Leia o JSON impresso e confira:
    - `orientacao` / `tamanho_mm`: a orientação automática escolhe a face com
      mais apoio e menor altura. Se a peça ficou em pé ou de cabeça para baixo
