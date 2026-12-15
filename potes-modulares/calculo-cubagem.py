@@ -179,6 +179,21 @@ def ocupacao(c):
     return c['litros'] * 1e6 / (CX * CY * CZ)
 
 
+def folga_por_chapa(t):
+    """A folga que sobra em cada eixo se a chapa real for t, com o produto
+    cortado para cm.CHAPA.
+
+    Os tres eixos dao o MESMO numero, e isso nao e coincidencia: a caixa
+    encolhe 2 mm por eixo a cada 1 mm de chapa, e as tres medidas externas
+    dela ja estao a 14 mm do produto. Entao folga = 14 - 2*t, e uma cota so
+    resume a exposicao da decisao de cortar em 6,0.
+    """
+    prod = (cm.NX * cm.UTIL_X / cm.NX, cm.NY * cm.UTIL_Y / cm.NY,
+            cm.SMOD * cm.M + cm.BASE_T)
+    vao = (cm.CX_EXT - 2 * t, cm.CY_EXT - 2 * t, cm.CZ_EXT - 2 * t)
+    return tuple(v - q for v, q in zip(vao, prod))
+
+
 def palete(px=1000.0, py=1200.0, pz=1800.0):
     """Caixas por palete PBR, em grade simples nas duas orientacoes."""
     melhor = (0, '')
@@ -253,6 +268,19 @@ def main():
           % (cm.footprint() + 2 * OVER_L, cm.footprint() / cm.ASP + 2 * OVER_W))
 
     h = hoje()
+    print('\nSE A CHAPA REAL FOR OUTRA (o produto esta cortado para %.1f e nao se mexe)'
+          % cm.CHAPA)
+    print('  chapa   vao interno            folga em CADA eixo')
+    for t in (5.0, 5.5, 6.0, 6.5, 7.0, 7.5):
+        f = folga_por_chapa(t)[0]
+        nota = '  <- cortado aqui' if abs(t - cm.CHAPA) < 1e-9 else (
+               '  NAO CABE' if f < -1e-9 else (
+               '  sem folga de manuseio' if f < 0.5 else ''))
+        print('  %4.1f    %5.1f x %5.1f x %5.1f     %+5.2f mm%s'
+              % (t, cm.CX_EXT - 2 * t, cm.CY_EXT - 2 * t, cm.CZ_EXT - 2 * t, f, nota))
+    print('  os tres eixos dao o MESMO numero: folga = 14 - 2 x chapa. A caixa encolhe')
+    print('  2 mm por eixo a cada 1 mm de chapa, e o produto nao se mexe.')
+
     print('\nA LINHA DE HOJE NESTA CAIXA (revisao 15: a caixa e que define a linha)')
     print('  %d x %d por camada x %d empilhados = %d potes de 600 ml = %.1f L'
           % (h['nx'], h['ny'], h['S'], h['nx'] * h['ny'] * h['S'], h['litros']))
