@@ -854,7 +854,17 @@ def main():
     perfis = {'seg': seg, 'pecas': {},
               'caixa': dict(ext=[cm.CX_EXT, cm.CY_EXT, cm.CZ_EXT], chapa=cm.CHAPA,
                             folga=cm.FOLGA_CX, nx=cm.NX, ny=cm.NY, s=cm.SMOD,
-                            pack=[cm.UTIL_X / cm.NX, cm.UTIL_Y / cm.NY])}
+                            pack=[cm.UTIL_X / cm.NX, cm.UTIL_Y / cm.NY]),
+              # as COTAS que o visualizador desenha em cima do 3D. Mesma regra
+              # da caixa: numero no HTML e numero que diverge na revisao
+              # seguinte. Quem sabe a cota e quem a calcula.
+              'cotas': dict(colar_l=COLAR_L, colar_w=COLAR_L / cm.ASP,
+                            corpo_l=CORPO_L, corpo_w=CORPO_L - (COLAR_L - COLAR_L / cm.ASP),
+                            boca=BOCA, dente=cm.DENTE, borda_h=cm.BORDA_H,
+                            base_t=cm.BASE_T, z_mod=Z_MOD, z_dente=cm.Z_DENTE,
+                            passo=cm.M, saia_o=SAIA_O, tampa_o=TAMPA_O,
+                            garg_h=cb.GARG_H, z_col=cb.Z_COL,
+                            fecho_saia=cb.FECHO_SAIA, plug_h=cb.PLUG_H)}
     checar = []
     partido = []
     for n in (1, 2, 3, 4):
