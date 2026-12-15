@@ -1454,13 +1454,49 @@ Feito isso, sai STL e gcode como nas outras peças, e as conferências que já e
 
 ---
 
-## 16. A tampa de bocal, como ficou
+## 16. O arquivo que vai para o projetista
+
+Os dois artifacts — visualizador e ficha — são **privados**: quem não é o dono da
+conta não abre o link. E o visualizador busca o three.js num CDN, que trava atrás do
+firewall de muita empresa e não abre offline. Para quem está fora, o que serve é um
+arquivo.
+
+```
+python3 gera-html-projetista.py      # -> projeto-potes-modulares.html (~830 kB)
+```
+
+Ele monta esse arquivo **a partir do visualizador**, não como uma segunda cópia
+mantida à mão:
+
+1. troca o `<script src>` do CDN pelo three.js **inline** (`vendor/three.min.js`,
+   r128, MIT) — o arquivo deixa de depender de rede;
+2. acrescenta a **folha de cotas**, com tudo o que é preciso para modelar, tirado
+   dos módulos de cálculo e não digitado no HTML;
+3. escreve, em primeira linha, **o que não está na malha de propósito** — a fenda
+   das travas, a dobradiça viva do fecho, o ponto de injeção e a linha de
+   fechamento — para ninguém perder tempo procurando.
+
+A folha abre com o aviso que mais pega quem modela esta peça: **o raio de canto não
+é constante.** Deslocar a seção para dentro em *d* tira *d* de cada lado **e tira *d*
+do raio**. A borda tem R10, o corpo reto R6,8, o fundo do 2,4 L R4,9. Quem modelar
+R10 em tudo erra o corpo, o fundo e a lâmina do rótulo.
+
+O que ainda vem da rede são as **fontes**, do Google. Sem internet o arquivo abre
+igual — a CSS tem fallback e o navegador usa a do sistema. Só a tipografia muda, e
+não vale 400 kB de woff2 embutido: o que o projetista precisa ler são os números.
+
+O HTML gerado está no `.gitignore` (artefato de build, 1 s para refazer); a lib fica
+versionada em `vendor/` para o build não depender de rede.
+
+---
+
+## 17. A tampa de bocal, como ficou
 
 A terceira tampa da linha. Entrou na revisão 12 no lugar da de correr, ganhou forma
 na 13 como **tampa de bico**, e na 14 perdeu o bico. A seção 15 acima é o registro da
 de correr; esta é a que está no 3D.
 
-### 16.1 A ideia: separar quem veda de quem escorre
+### 17.1 A ideia: separar quem veda de quem escorre
 
 Na de correr, a janela por onde o produto saía **era também** o que tinha de vedar — e
 é por isso que ela não vedava. Aqui são duas peças de geometria com um trabalho cada:
@@ -1470,7 +1506,7 @@ Na de correr, a janela por onde o produto saía **era também** o que tinha de v
 | **Gargalo** | colar de parede fechada subindo **14,00 mm** do deck; furo em **estádio** de 24 × 46 mm, raio de canto 11; furo cônico de 3°/face e face externa com 3° de saída | é quem **veda** e, desde a revisão 14, é quem **verte** |
 | **Fecho** | **saia** de 1,30 descendo 9 mm por fora do colar, **plug cônico** de 1° descendo 9 mm por dentro dele, e um **aro plano** entre os dois | é quem **fecha**, quem dá **pega** e quem **para** no aro. Dobradiça viva atrás (não está na malha) |
 
-### 16.2 Por que o bico saiu, e o que ele devolveu
+### 17.2 Por que o bico saiu, e o que ele devolveu
 
 A calha da revisão 13 era a feição mais trabalhada da peça: uma seção em U varrida do
 colar ao lábio, abrindo 12%, baixando 70% e caindo em t^1,8, com lábio de 0,48 mm que
@@ -1492,7 +1528,7 @@ que faz o líquido envolver e escorrer pela parede; gota só se solta de aresta.
 O que **fica** da calha é o mecanismo: `varrido()` continua em `gera-3d.py`, porque as
 9 lombadas sob o deck o usam.
 
-### 16.3 A troca que a altura trouxe: o cone
+### 17.3 A troca que a altura trouxe: o cone
 
 Com 7,50 mm de colar, 5°/face de cone no furo era de graça. Com 14,00 não é: 5° em
 14 mm estrangularia o furo em **2,7 mm de lado a lado**, e o raio de canto de 11 não
@@ -1514,7 +1550,7 @@ cone sozinho, depende da *diferença* entre os dois cones multiplicada pelo curs
 
 Colar alto **paga** curso, e curso é o que faz vedação com cone pequeno.
 
-### 16.4 A altura do fecho vem da saia, e isso não é estilo
+### 17.4 A altura do fecho vem da saia, e isso não é estilo
 
 O pedido foi "a tampinha do buraco deixe alto também". A tentação é crescer para
 cima, e **não se molda**:
@@ -1542,7 +1578,7 @@ Sobram **5 mm de pescoço à vista** sob a saia — o pescoço continua lendo co
 e a conferência vigia isso: saia comprida demais encosta no deck antes de assentar no
 aro.
 
-### 16.5 Uma função só para os anéis
+### 17.5 Uma função só para os anéis
 
 Furo, colar, saia, plug e domo são todos o **mesmo estádio deslocado** para dentro ou
 para fora. Deslocar um retângulo arredondado para dentro em *d* tira *d* de cada lado
@@ -1555,7 +1591,7 @@ qualquer anel da peça** (2,65 mm, no planalto do domo).
 fonte, não recalcula por fora. As conferências de montagem de número 11 a 14 pedem
 todas as posições a `calculo-bocal.py` antes de medir na malha.
 
-### 16.6 Hermeticidade — o que prometo e o que não
+### 17.6 Hermeticidade — o que prometo e o que não
 
 **Prometo:** não vaza deitado nem virado, que é o caso de uso. Plug cônico em PP contra
 PP sela líquido à pressão atmosférica — é assim que funciona qualquer tampa de

@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+
+# o HTML do projetista e artefato de build: 828 kB reproduzidos em 1 s por
+# gera-html-projetista.py. A lib fica versionada (vendor/) para o build nao
+# depender de rede; o arquivo gerado, nao.
+projeto-potes-modulares.html
