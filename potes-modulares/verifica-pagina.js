@@ -14,10 +14,38 @@ const html = fs.readFileSync(src, 'utf8');
 function V3(x, y, z){ this.x=x||0; this.y=y||0; this.z=z||0;
   this.set = function(a,b,c){ this.x=a; this.y=b; this.z=c; return this; };
   // clone/project existem para a pagina conseguir projetar os rotulos de cota.
-  // project devolve algo DENTRO da tela, senao poeRotulos esconderia tudo e o
-  // caminho que se quer cobrir nao rodaria.
+  // Nao e a projecao do three.js: e uma linear que PRESERVA a distancia entre
+  // pontos diferentes. Tem de preservar, senao toda cota mediria comprimento
+  // zero na tela, a pagina esconderia todos os numeros por encolhimento, e o
+  // caminho que se quer cobrir - o que decide quais numeros aparecem - nunca
+  // rodaria.
   this.clone = function(){ return new V3(this.x, this.y, this.z); };
-  this.project = function(){ this.x = 0.1; this.y = 0.1; this.z = 0.5; return this; }; }
+  // Projecao de camera de verdade: base look-at (frente, direita, cima) e
+  // divisao pela profundidade. A primeira versao usava a altura relativa ao Y
+  // da camera, o que so acerta quando a camera olha na horizontal - e
+  // escondia TODAS as cotas. Nao da para testar enquadramento com uma
+  // projecao que ignora para onde a camera aponta.
+  this.project = function(){
+    const g = global.ANG || 0, cg = Math.cos(g), sg = Math.sin(g);
+    const X = {x: this.x * cg + this.z * sg, y: this.y,
+               z: -this.x * sg + this.z * cg};
+    const P = (global.CAM && global.CAM.position) || {x: 0, y: 120, z: 720};
+    const T = global.ALVO || {x: 0, y: 120, z: 0};
+    const sub = (a, b) => ({x: a.x-b.x, y: a.y-b.y, z: a.z-b.z});
+    const dot = (a, b) => a.x*b.x + a.y*b.y + a.z*b.z;
+    const cross = (a, b) => ({x: a.y*b.z - a.z*b.y, y: a.z*b.x - a.x*b.z,
+                              z: a.x*b.y - a.y*b.x});
+    const norm = a => { const n = Math.hypot(a.x, a.y, a.z) || 1;
+                        return {x: a.x/n, y: a.y/n, z: a.z/n}; };
+    const f = norm(sub(T, P)), r = norm(cross(f, {x:0,y:1,z:0})), u = cross(r, f);
+    const v = sub(X, P), prof = dot(v, f);
+    const t = 0.2867, asp = 900 / 500;        // tan(16°), FOV de 32°
+    if (prof <= 1){ this.x = 0; this.y = 0; this.z = 2; return this; }
+    this.x = dot(v, r) / (prof * t * asp);
+    this.y = dot(v, u) / (prof * t);
+    this.z = 0.5;
+    return this;
+  }; }
 function Obj(){
   this.children = []; this.position = new V3(); this.renderOrder = 0;
   this.add = function(o){ this.children.push(o); return this; };
@@ -43,8 +71,11 @@ global.THREE = {
   Line: function(g, m){ Obj.call(this); this.geometry = g; this.material = m; },
   LineBasicMaterial: function(){}, MeshPhysicalMaterial: function(o){ Object.assign(this, o); },
   HemisphereLight: Obj, DirectionalLight: Obj, AmbientLight: Obj,
-  PerspectiveCamera: function(){ Obj.call(this);
-    this.lookAt = function(){}; this.updateProjectionMatrix = function(){}; },
+  PerspectiveCamera: function(){ Obj.call(this); global.CAM = this;
+    // o alvo e preciso para montar a base: sem ele nao se sabe para onde a
+    // camera aponta, e e o lookAt da pagina que o entrega
+    this.lookAt = function(t){ global.ALVO = t; };
+    this.updateProjectionMatrix = function(){}; },
   WebGLRenderer: function(){ this.setPixelRatio = function(){}; this.setSize = function(){};
     this.render = function(){}; this.localClippingEnabled = false; },
   DoubleSide: 2
@@ -91,8 +122,12 @@ global.document = {
 global.window = { matchMedia: () => ({ matches: true }) };
 global.matchMedia = global.window.matchMedia;
 global.devicePixelRatio = 1;
-let quadros = 0;
-global.requestAnimationFrame = () => { quadros++; };
+let quadros = 0, proximoQuadro = null;
+// guarda o callback em vez de so contar: com ele da para avancar quadro a
+// quadro girando a cena, que e a unica maneira de conferir se as cotas
+// continuam legiveis na volta inteira - e nao so no angulo em que a pagina
+// abriu.
+global.requestAnimationFrame = fn => { quadros++; proximoQuadro = fn; };
 
 const script = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 new Function('THREE','document','window','matchMedia','devicePixelRatio','requestAnimationFrame',
@@ -113,14 +148,44 @@ for (const v of VISTAS) for (const t of TAMPAS) for (const a of AROS){
   const vv = v.getAttribute('data-v'), tt = t.getAttribute('data-t');
   const n = malhas.length, d = els['hud-d'].textContent, c = rotulos.length;
   const vazio = n === 0, mudo = !d || d.length < 20;
-  // toda vista tem de cotar alguma coisa: vista sem cota e vista que esqueceu
-  // de ser cotada, e e justamente o que esta revisao foi acrescentar.
-  const semCota = c === 0;
+  // Nao basta a cota EXISTIR: ela tem de APARECER. A pagina esconde numero
+  // encolhido, colidido ou em cima do HUD, e uma regra dessas calibrada errado
+  // apaga a vista inteira sem erro nenhum. Entao conta-se quantos sobraram
+  // visiveis depois de poeRotulos().
+  const vis = rotulos.filter(e => e.style.display !== 'none').length;
+  const semCota = c === 0 || vis === 0;
   if (a.getAttribute('data-a') === '1'){
     if (vazio || mudo || semCota) ok = false;
-    console.log(`  ${(vv+' / '+tt).padEnd(22)} ${String(n).padStart(3)} malhas ${String(c).padStart(3)} cotas  ${vazio||mudo||semCota?'FALHA':'ok'}  ${d.slice(0,42)}…`);
+    console.log(`  ${(vv+' / '+tt).padEnd(22)} ${String(n).padStart(3)} malhas ${String(vis)}/${String(c)} cotas visiveis  ${vazio||mudo||semCota?'FALHA':'ok'}  ${d.slice(0,30)}…`);
   } else if (vazio) { ok = false; console.log(`  ${vv} / ${tt} sem aro: FALHA, cena vazia`); }
 }
+// AS COTAS NA VOLTA INTEIRA. A pagina esconde numero encolhido, colidido ou
+// em cima do HUD; se alguma dessas regras estiver calibrada errado, existe um
+// angulo em que a vista fica sem cota nenhuma - e so girando se descobre.
+console.log('\ncotas visiveis ao girar, 12 angulos de 30° (minimo aceito: 2)');
+for (const v of VISTAS){
+  rotulos.length = 0;                 // so os rotulos DESTA vista; o array e
+  els['g-vista'].handlers.click({ target: v });   // global e nao se limpa so
+  const vv = v.getAttribute('data-v');
+  const serie = [];
+  let menor = 99, pior = 0;
+  for (let g = 0; g < 12; g++){
+    global.ANG = g * Math.PI / 6;
+    if (proximoQuadro) proximoQuadro();
+    const vis = rotulos.filter(e => e.style.display !== 'none').length;
+    serie.push(vis);
+    if (vis < menor){ menor = vis; pior = g * 30; }
+  }
+  global.ANG = 0;
+  // MINIMO 2. Zero e vista muda; uma so, num angulo qualquer, quer dizer que
+  // as regras de esconder estao comendo cota demais. Quando se olha ao longo
+  // da fileira os potes se tapam e mostrar menos cota e o certo - por isso o
+  // minimo e 2 e nao o total.
+  const bom = menor >= 2;
+  if (!bom) ok = false;
+  console.log(`  ${vv.padEnd(9)} de ${String(rotulos.length).padStart(2)}: ${serie.join(' ')}  ${bom ? 'ok' : `FALHA: so ${menor} aos ${pior}°`}`);
+}
+
 // o botao de ocultar cota tem de REALMENTE tirar as cotas - senao o toggle e
 // enfeite. Uma conferencia que nunca reprova nao prova nada.
 els['g-vista'].handlers.click({ target: VISTAS[0] });

@@ -440,7 +440,12 @@
     var el = document.createElement('span');
     el.textContent = txt;
     if (camadaC.appendChild) camadaC.appendChild(el);
-    COTAS.push({p: new THREE.Vector3((A[0]+B[0])/2 + d[0]*7,
+    // guarda tambem as duas PONTAS da linha de medida: e com elas que se sabe,
+    // a cada quadro, se a cota ainda esta sendo vista de lado ou se virou de
+    // frente para a camera e encolheu num ponto.
+    COTAS.push({a: new THREE.Vector3(A[0], A[1], A[2]),
+                b: new THREE.Vector3(B[0], B[1], B[2]),
+                p: new THREE.Vector3((A[0]+B[0])/2 + d[0]*7,
                                      (A[1]+B[1])/2 + d[1]*7,
                                      (A[2]+B[2])/2 + d[2]*7), el: el});
   }
@@ -522,24 +527,37 @@
       cima.position.y = DATA.pecas['pote-1200'].passo + sep * 2;
       cima.renderOrder = 2; pivo.add(cima);
       if (verCotas){
-        // a borda, que e o que estas duas vistas existem para mostrar
-        var xb = CT.colar_l / 2, zb = -CT.colar_w / 2;
-        cota([xb, H - CT.borda_h, zb], [xb, H, zb], EX, 22, num(CT.borda_h));
-        cota([CT.corpo_l/2, H + CT.z_dente, zb], [xb, H + CT.z_dente, zb],
-             EY, -16, num(CT.dente));
-        cota([xb, H + CT.z_mod, zb], [xb, H, zb], EX, 50, num(-CT.z_mod));
-        cota([-xb, 0, zb], [-xb, H, zb], MX, 18, num(H));
+        // CADA VISTA COTA NA SUA ESCALA. O encaixe enquadra um pote de 110 mm;
+        // ali uma cota de 2 mm tem 4 px na tela, mais curta que o proprio
+        // algarismo, e nenhum filtro conserta isso - some ou fica ilegivel.
+        // Entao o encaixe fica com as cotas GRANDES (como as pecas se acham) e
+        // o CORTE, que agora tem camera propria e perto, fica com o detalhe da
+        // borda. Era o encaixe mostrando 2 de 4 cotas em quase toda a volta.
+        var xb = CT.colar_l / 2, zb = CT.colar_w / 2;
+        if (vista === 'corte'){
+          cota([xb, H - CT.borda_h, -zb], [xb, H, -zb], EX, 10, num(CT.borda_h));
+          cota([CT.corpo_l/2, H + CT.z_dente, -zb], [xb, H + CT.z_dente, -zb],
+               EY, -9, num(CT.dente));
+          cota([xb, H + CT.z_mod, zb], [xb, H, zb], EZ, 10, num(-CT.z_mod));
+          cota([-xb, H - CT.borda_h, -zb], [-xb, H, -zb], MX, 10, num(CT.borda_h));
+        } else {
+          cota([-xb, 0, -zb], [-xb, H, -zb], MX, 18, num(H));
+          cota([-CT.boca/2, H, 0], [CT.boca/2, H, 0], MZ, 22, num(CT.boca));
+          cota([-xb, H, 0], [xb, H, 0], EZ, 22, num(CT.colar_l));
+          cota([xb, H - CT.borda_h, -zb], [xb, H, -zb], EX, 20, num(CT.borda_h));
+        }
       }
-      alvo.set(0, 120 + sep, 0);
+      // no corte a camera olha para a BORDA, nao para o meio do pote
+      alvo.set(0, vista === 'corte' ? H - CT.borda_h / 2 : DATA.pecas['pote-1200'].passo + sep, 0);
       var TXT = {
         encaixe: {
-          pp: 'pote de 1,2 L · aro de silicone em U calçado na lingueta da saia · tampa de PP com 2 travas de 86 mm · fundo RETO do pote de cima. A aba da tampa cruza por cima da meia-cana da borda e é ela que põe o deck em −2,00.',
+          pp: 'as cotas aqui são as GRANDES — altura, boca e borda externa —, que é como as peças se acham. O detalhe da borda está na vista CORTE, que tem câmera aproximada. Pote de 1,2 L · aro de silicone em U calçado na lingueta da saia · tampa de PP com 2 travas de 86 mm · fundo RETO do pote de cima. A aba da tampa cruza por cima da meia-cana da borda e é ela que põe o deck em −2,00.',
           bocal: 'a mesma tampa, com um GARGALO em estádio de 24 × 46 mm (raio 11) subindo 14 mm do deck — o dobro da revisão 13. O BICO SAIU, e com ele os 16,7 mm de calha em balanço: a peça volta a medir 148,7 mm, a mesma das outras duas tampas. Quem verte agora é o próprio bocal. O fecho está LEVANTADO; fechado, a SAIA dele desce 9 mm por fora do colar e deixa 5 mm de pescoço à vista. Esta versão NÃO empilha, e é isso que deixa o gargalo subir acima do plano modular.',
           teca: 'pote de 1,2 L · placa de teca de 5,0 mm que POUSA no degrau interno · corda de silicone em friso usinado · fundo RETO do pote de cima. A espessura da placa não foi escolhida: é borda 8 − web 1 − fundo 2.',
           off: 'sem tampa: o corpo de 1,2 L e o fundo RETO do pote de cima. Quem localiza o pote de cima é a BOCA da borda — o encaixe não depende da tampa.'
         },
         corte: {
-          pp: 'a borda é um L: a parede reta sobe, o web de 1,00 mm atravessa para fora e a parede da borda sobe dele até a meia-cana. A face de BAIXO do web é o dente (3,23 mm) onde o gancho avança 0,80. Na tampa, repare nas 9 LOMBADAS transversais sob o deck — nenhuma célula fechada, 15,6 mm de pista aberta entre elas, cada uma nascendo e morrendo no deck sem face vertical em ponta — e na FARPA na ponta da lingueta: o aro entra por uma rampa e sai por um degrau de 90°, e a bolsa do U recebe a farpa para o silicone relaxar em vez de ficar esticado.',
+          pp: 'esta vista tem CÂMERA PRÓPRIA, aproximada da borda: é ela que carrega as cotas pequenas — 8,00 de borda, 3,23 de dente, 2,00 de deck. Enquadrando o pote inteiro elas davam 4 a 7 px na tela, mais curtas que o próprio algarismo. A borda é um L: a parede reta sobe, o web de 1,00 mm atravessa para fora e a parede da borda sobe dele até a meia-cana. A face de BAIXO do web é o dente onde o gancho avança 0,80. Na tampa, repare nas 9 LOMBADAS transversais sob o deck — nenhuma célula fechada, 15,6 mm de pista aberta entre elas, cada uma nascendo e morrendo no deck sem face vertical em ponta — e na FARPA na ponta da lingueta: o aro entra por uma rampa e sai por um degrau de 90°, e a bolsa do U recebe a farpa para o silicone relaxar em vez de ficar esticado.',
           bocal: 'o corte mostra as três coisas que o fecho faz ao mesmo tempo: a SAIA desce 9 mm por fora do colar (é a altura e é a pega), o PLUG desce 9 mm por dentro dele (é a vedação), e entre os dois fica o ARO PLANO, que é o batente — o fecho para no aro do colar, não no fundo do furo. Repare que a casca ABRE PARA BAIXO em todo ponto, inclusive sob o domo: botão oco sobre tampo maciço seria um vazio fechado, que nenhum macho forma. O plug tem cone de 1° e o furo 3°: entra folgado 0,15 no aro e aperta até 0,17 mm/lado no fim de um curso de 9 mm — banda de vedação de 4,7 mm, quase o dobro da revisão 13.',
           teca: 'a placa de teca desce até o DEGRAU INTERNO e o topo dela cai exatamente em −2,00. O peso do pote de cima vai para o degrau através da madeira, em compressão: a placa não trabalha em flexão, e por isso 5,0 mm bastam onde a revisão 8 pedia 8,0.',
           off: 'a borda sem tampa nenhuma. Repare no que NÃO existe mais: a saia livre, o canal de 1,20 × 8,6 mm e o flare de 4 mm da revisão 8. Uma parede, um web e uma meia-cana — e o dente faz o mesmo trabalho que a saia livre fazia.'
@@ -589,7 +607,13 @@
            + 'Aqui está desenhada a tampa simples.' : '');
     }
     if (vista !== vista_ant){
-      raio = (vista === 'caixa') ? 980 : (vista === 'pilha' ? 820 : 720);
+      // O CORTE ganha camera propria. Ele existe para mostrar a borda - 8,00
+      // de altura, dente de 3,23, deck em -2,00 - e enquadrando o pote inteiro
+      // de 110 mm essas cotas davam 4 a 7 px na tela, mais curtas que o proprio
+      // numero. Aproximar e o que as torna legiveis; nao ha filtro que resolva
+      // uma cota menor que o algarismo.
+      raio = (vista === 'caixa') ? 980 : (vista === 'pilha' ? 820
+            : (vista === 'corte' ? 330 : 720));
       vista_ant = vista;
     }
   }
@@ -637,19 +661,55 @@
       ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
     }
   }
+  // Tres razoes para um numero sumir, e todas valem mais que mostra-lo:
+  //   1. a cota virou de frente para a camera e encolheu - a linha de medida
+  //      vira um ponto e o numero fica boiando sobre nada;
+  //   2. dois numeros cairiam um em cima do outro - dois ilegiveis sao piores
+  //      que um legivel, e quem perde e o que foi cotado depois;
+  //   3. o numero cairia sobre o texto do HUD ou sobre a dica de girar.
+  // O criterio NAO e "a cota e curta na tela". Era, e estava errado: a 2,18
+  // px/mm do zoom padrao, o dente de 3,23 mm dava 7 px e sumia sempre - e ele
+  // e justamente o que a vista de corte existe para mostrar. O que importa e
+  // se a cota ESTA DE FRENTE para a camera, e isso se mede pelo angulo entre a
+  // direcao dela e a direcao do olhar, nao pelo tamanho dela.
+  var COSMAX = 0.97;      // ~14° de "apontando para a camera"
+  var MIN_PX = 3;         // so para matar o caso degenerado
+  var GX = 54, GY = 15;   // caixa do rotulo, para nao empilhar numero
+  function tela(p, w, h){
+    var v = p.clone().project(cam);
+    return {x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h, z: v.z};
+  }
+  // |cos| entre a direcao da cota e a direcao do olhar. Perto de 1 a cota
+  // aponta para a camera e a linha de medida virou um ponto - o numero ali
+  // nao mede nada que se veja.
+  function deFrente(c){
+    var dx = c.b.x - c.a.x, dy = c.b.y - c.a.y, dz = c.b.z - c.a.z;
+    var dn = Math.sqrt(dx*dx + dy*dy + dz*dz) || 1;
+    var vx = c.p.x - cam.position.x, vy = c.p.y - cam.position.y,
+        vz = c.p.z - cam.position.z;
+    var vn = Math.sqrt(vx*vx + vy*vy + vz*vz) || 1;
+    return Math.abs((dx*vx + dy*vy + dz*vz) / (dn * vn)) > COSMAX;
+  }
   function poeRotulos(){
     if (!COTAS.length || !cv.clientWidth) return;
-    var w = cv.clientWidth, h = cv.clientHeight;
+    var w = cv.clientWidth, h = cv.clientHeight, postos = [];
     for (var i = 0; i < COTAS.length; i++){
       var c = COTAS[i];
       if (!c.el || !c.el.style || !c.p.clone) return;      // DOM de mentira
-      var v = c.p.clone().project(cam);
-      // atras da camera ou fora da tela: some, em vez de grudar na borda
-      var fora = v.z > 1 || v.x < -1.05 || v.x > 1.05 || v.y < -1.05 || v.y > 1.05;
-      c.el.style.display = fora ? 'none' : '';
-      if (fora) continue;
-      c.el.style.left = ((v.x * 0.5 + 0.5) * w).toFixed(1) + 'px';
-      c.el.style.top = ((-v.y * 0.5 + 0.5) * h).toFixed(1) + 'px';
+      var m = tela(c.p, w, h), pa = tela(c.a, w, h), pb = tela(c.b, w, h);
+      var comp = Math.sqrt((pa.x-pb.x)*(pa.x-pb.x) + (pa.y-pb.y)*(pa.y-pb.y));
+      var some = m.z > 1 || comp < MIN_PX || deFrente(c)
+              || m.x < 4 || m.x > w - 4 || m.y < 4 || m.y > h - 4
+              || (m.x < w * 0.46 && m.y > h - 100)          // o HUD
+              || (m.x > w - 240 && m.y < 34);               // a dica de girar
+      for (var k = 0; !some && k < postos.length; k++)
+        if (Math.abs(m.x - postos[k].x) < GX && Math.abs(m.y - postos[k].y) < GY)
+          some = true;
+      c.el.style.display = some ? 'none' : '';
+      if (some) continue;
+      postos.push(m);
+      c.el.style.left = m.x.toFixed(1) + 'px';
+      c.el.style.top = m.y.toFixed(1) + 'px';
     }
   }
   function loop(){
