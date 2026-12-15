@@ -23,6 +23,11 @@ macro oficial `G9111` (home, nivelamento, limpeza do bico), espera o bico
 (OrcaSlicer issues #12444 e #12952). O `G9111` sozinho não aquece; sem os
 `M190/M104/M109` a impressora fica parada.
 
+**Validado:** a versão com aquecimento + `T0` imprimiu na impressora do usuário
+(espaçador, 8 peças, dez/2026). O usuário achou a peça "um pouco mais robusta"
+que o esperado; se ele confirmar medida acima do desenho, reduzir o fluxo ou
+compensar XY.
+
 ## Passos
 
 1. Dependências (uma vez por sessão):
