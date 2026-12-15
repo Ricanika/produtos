@@ -1,6 +1,6 @@
 # Potes retangulares modulares em PP — resumo para retomar em outro chat
 
-**Projeto 115 do ERP (Nitron) · Revisão 14 · 08/10/2026**
+**Projeto 115 do ERP (Nitron) · Revisão 15 · 15/12/2026**
 Branch: `claude/serene-johnson-ja8az8` · pasta `potes-modulares/`
 
 Este arquivo é auto-contido: cole ele num chat novo e o contexto está todo aqui.
@@ -21,7 +21,31 @@ Linha nova de potes retangulares em PP transparente, inspirada num render de ref
 4. **Parede reta**, não conada, com cantos arredondados.
 5. **Sem trava**, acabamento liso.
 6. Validar tudo contra o parque de injetoras real (via MCP Sankhya / Nitron).
-7. **(revisão 14 — o BICO SAIU, o bocal subiu, o fecho ficou alto pela saia)**
+7. **(revisão 15 — a CAIXA MASTER da Natura/Avon define o produto)** O maior
+   cliente passou a cota de entrada: caixa de 460 x 210 x 286 EXTERNAS. Ate aqui
+   o solver ia num sentido so - escolhia-se aspecto (1,75) e modulo (60) e o
+   footprint saia resolvido. A caixa inverteu a seta e FORCA TRES COISAS: o PASSO
+   vem da altura util dividida pelos modulos da coluna, e a BORDA e o ASPECTO vem
+   do piso dividido pela grade. Sobra UM grau de liberdade - o elev, o piso
+   interno elevado, que ja existia em linha() desde a revisao 5 - e e ele que
+   fecha a capacidade em 600 redondo.
+   **RESULTADO:** passo 54,0, borda 148,07 x 92,80, e a caixa fecha com SOBRA ZERO
+   nos tres eixos (o que resta sao 2,0 mm/eixo de folga de manuseio, de proposito).
+   30 modulos e 18,0 L por caixa, contra 24 potes e 14,4 L. A ESCADA DE
+   CAPACIDADES NAO MUDOU: 600/1200/1800/2400.
+   **POR QUE FECHA:** pilha de S modulos tem altura S*passo + 2,00, seja ela um
+   pote de 4 modulos ou quatro de 1. Basta a altura util ser inteiro de modulos e
+   QUALQUER mix fecha. Com passo 60 nao era: 270 nao e multiplo de 60, sobravam
+   44 mm - uma camada e meia jogada fora por aritmetica.
+   **O QUE CUSTA:** aspecto 1,75 -> 1,60 (menos "frente estreita") e o vao curto
+   da boca sobe de 84,3 para 92,8, deixando o painel 1,34x MAIS FLEXIVEL - e o
+   risco aberto do projeto e a boca ovalizar e soltar o aro em U. Em material o
+   preco e pequeno: footprint_livre() diz 147,28 sem fundo elevado, entao obedecer
+   a caixa custou 0,78 mm de borda. O curso do maior CAIU de 532 para 480 mm.
+   **A CONFIRMAR:** a chapa de 6,0 mm/lado (onda dupla). A linha aguenta de 5,5 a
+   6,5 e so quebra em 7,0 - o numero certo vem do desenho do fornecedor.
+
+8. **(revisão 14 — o BICO SAIU, o bocal subiu, o fecho ficou alto pela saia)**
    *"tire esse bico, e deixe mais alto o buraco e a tampinha do buraco deixe alto
    tmb."*
    **O BICO SAIU, E ISSO SOMA.** A calha (secao em U varrida, abrindo 12%, baixando
@@ -58,7 +82,7 @@ Linha nova de potes retangulares em PP transparente, inspirada num render de ref
    colar, saia, plug e domo saem de uma funcao desloca(d) so, e ha conferencia do
    MENOR RAIO de qualquer anel da peca (2,65 no planalto do domo).
 
-8. **(revisão 13 — lombadas no lugar das tiras, e um bico orgânico)** Dois pedidos,
+9. **(revisão 13 — lombadas no lugar das tiras, e um bico orgânico)** Dois pedidos,
    os dois de FORMA: *"essa parte aqui, em vez de tiras, quero colocar lombadas,
    precisamos pensar em deixar o projeto fácil de lavar... Quanto ao bico, ficou bom,
    mas quero algo mais orgânico, essa parte do bico ser mais clean, mais curvado, mais
@@ -90,7 +114,7 @@ Linha nova de potes retangulares em PP transparente, inspirada num render de ref
    qualquer tampo. Pegou a regra de que toda conferencia tem de REPROVAR a cota que
    vigia.
 
-9. **(revisão 12 — mini lombadas, e a de correr vira tampa de BICO)** Dois pedidos.
+10. **(revisão 12 — mini lombadas, e a de correr vira tampa de BICO)** Dois pedidos.
    **Lombadas:** os reforços de ponta chata viraram crista em MEIA-CANA de R0,34 (0,90
    na raiz, 2,40 de altura, 3°/face). Ponta chata segura vacuo e arrasta aresta viva no
    aco; meia-cana sai por rolamento. Custou rigidez (a crista tira area no alto, onde o
@@ -117,7 +141,7 @@ Linha nova de potes retangulares em PP transparente, inspirada num render de ref
    liquido a pressao atmosferica). NAO prometo a classe da tampa principal, que e radial
    com silicone. Se o ensaio de agua colorida acusar, a resposta e um filete de silicone
    no plug - o QUARTO perfil extrudado da linha.
-10. **(revisão 11 — tampa encorpada, farpa no aro, e os 3° de saída)** Três pedidos, e o
+11. **(revisão 11 — tampa encorpada, farpa no aro, e os 3° de saída)** Três pedidos, e o
    terceiro conflita com um requisito antigo dele.
    **Nervuras sob o deck:** grade 5 × 3 (célula 33 × 34, nervura 0,80 na raiz / 0,49 na
    ponta / 3,00 de altura, **saída de 3° por face**). I da seção T sobe **2,2×**, flecha cai
@@ -136,7 +160,7 @@ Linha nova de potes retangulares em PP transparente, inspirada num render de ref
    O que resolve extração sem saída já está no projeto: polimento A2, placa impulsora e
    válvula de ar. **Recomendação: manter 0,5° e levar a tabela à ferramentaria antes de
    fechar o molde — se 0,5° não sair, muda o produto, não só o molde.**
-11. **(revisão 10 — a borda com DENTE e o aro em U)** O Ricardo mandou fotos de uma referência
+12. **(revisão 10 — a borda com DENTE e o aro em U)** O Ricardo mandou fotos de uma referência
    física (pote cinza, tampa canelada, um perfil de silicone em U na mão) e pediu: borda de
    **~8 mm** com um **dente em toda a volta na base dela** (é onde a trava engata); a borda
    **expandindo ~3 mm para fora**, e nessa expansão encaixa a parte interna da tampa; e a tampa
@@ -163,7 +187,7 @@ Linha nova de potes retangulares em PP transparente, inspirada num render de ref
    **E a teca perdeu o vedante comum:** o U calça numa lingueta de 0,80 mm e em madeira ela
    quebra, então a placa ficou com corda redonda em friso usinado (10,2 kgf de atrito). Decisão
    aberta: aceitar dois perfis ou pôr um aro de PP carregando o U sob a placa.
-12. **(revisão 9 — a terceira tampa, APOSENTADA na 12)** Pedido do Ricardo: *"uma tampa de correr com outro aro de
+13. **(revisão 9 — a terceira tampa, APOSENTADA na 12)** Pedido do Ricardo: *"uma tampa de correr com outro aro de
    TPE... colocar na tampa mesmo um bico mas não fechado e sim aberto tipo 'U' e não 'O' para poder
    escorrer o líquido"*. Base: a tampa de PP — mesmo plug, mesmo filete, as mesmas duas travas.
    **Mecanismo (escolha dele):** *gaveta na tampa* — painel que corre em trilhos num bolso no piso
@@ -184,7 +208,7 @@ Linha nova de potes retangulares em PP transparente, inspirada num render de ref
    **No gerador:** anéis passaram a poder vir como lista de **pontos livres** e `banda()` pula o
    quadrilátero de largura zero — é o que permite furo, entalhe e rampa. A tampa de correr é uma
    casca de **gênero 1**. São **dez** peças agora, todas a 0,00% do STL.
-13. **(revisão 8 — a borda, a partir do STL de referência `REF_231.stl`)** O Ricardo mandou um STL
+14. **(revisão 8 — a borda, a partir do STL de referência `REF_231.stl`)** O Ricardo mandou um STL
    com um pote e uma tampa em escala 1:10 (a parede medida, 0,113 mm, é o que fixa a escala) e
    pediu: **manter alturas, larguras, comprimentos e o raio de canto**, e refazer a **borda
    superior do corpo** e a **tampa de PP**, pegando dali o **layout de tampa e travas**.
@@ -209,7 +233,7 @@ Linha nova de potes retangulares em PP transparente, inspirada num render de ref
    corpos — 146 é a silhueta do **deck da tampa**. O corpo tem 134.
    **O que NÃO piorou, contra a minha expectativa:** o aninhamento a vazio. A 0,5° a pilha de seis
    2,4 L continua em 1044 mm (−28%) — quem manda ali é a saída, não a borda.
-14. **(revisão 7 — mudança de arquitetura, a partir de referência física)** Saem a **aba em U**, o
+15. **(revisão 7 — mudança de arquitetura, a partir de referência física)** Saem a **aba em U**, o
    **pé embutido** e a garra da tampa. Entram o **colar de borda** (liso, arredondado em cima,
    sobressaindo 3,50 mm/lado, cuja face de baixo é a aresta de engate), o **rodapé reto** para IML
    e **6 abas de trava** na tampa. As duas tampas passam a usar **o mesmo filete de TPE** (objetivo
@@ -224,7 +248,7 @@ Linha nova de potes retangulares em PP transparente, inspirada num render de ref
    **Três erros pegos por verificação, não por leitura:** filete 0,40 mm aquém da boca (não vedaria
    nada), metade das abas espelhada no visualizador (volume negativo cancelando as outras), e o STL
    saindo com Y para cima em vez de Z. Nenhum deles é acusado por volume assinado ou normais.
-15. **(revisão 6)** A tampa PE **fecha por fora**: saia por fora da borda, garra engatando sob o
+16. **(revisão 6)** A tampa PE **fecha por fora**: saia por fora da borda, garra engatando sob o
    lábio da aba em U. Princípio oposto ao plug da teca, na mesma borda, **sem mudar uma cota do
    pote** — o lábio já dava 3,04 mm/lado de ressalto e a garra usa 0,80. Resina **PEAD HA 7260
    IF 20 a R$ 9,34/kg** (a mais barata da casa depois do moído), tampa de 27,6 g a R$ 0,26.
@@ -234,13 +258,13 @@ Linha nova de potes retangulares em PP transparente, inspirada num render de ref
    Dois pontos abertos: a retenção depende da rigidez do deck (o aro da saia dá 3 gf, então pede
    elemento finito ou protótipo), e a **tampa de teca não pode ser o plug de parede fina** — em
    maciço, precisa do poço da bandeja usinado ou não empilha.
-16. **(estudo, 21/09/2026 — não implementado)** Pedido de referência à vedação da Tupperware.
+17. **(estudo, 21/09/2026 — não implementado)** Pedido de referência à vedação da Tupperware.
    Mecanismo levantado: canal em U na tampa que engole um cordão da borda, apertando-o de
    **faces opostas** (US2487400, de 1949, expirada, "nonsnap"). O burp não dá para copiar — a
    tampa deles é membrana, a nossa é datum de empilhamento. Dois caminhos orçados (com e sem
    mexer no molde do corpo), 4,3 e 5,1 kgf de arranque. **Decisão: fica como estudo**, seção 13
    do README. A linha segue na revisão 6.
-17. **(revisão 5)** O pote tinha ficado largo e muito arredondado em relação ao render de
+18. **(revisão 5)** O pote tinha ficado largo e muito arredondado em relação ao render de
    referência. Corrigido para **frente estreita e pote fundo, canto R10** — escolhido de propósito
    o caminho que mantém altura, módulo, curso de abertura e classe de injetora. Custou **+17,6 g**
    de resina nos quatro corpos e deixou a face comprida do 2,4 L **3,8× mais flexível** (única
@@ -314,23 +338,29 @@ Um **plug** da tampa desce 8 mm dentro da boca e leva o filete de TPE num friso 
 duas tampas — na teca, num friso 2,0 mm mais fundo.
 
 ```
-borda do corpo ... 147,5 x 84,3 (maxima)   corpo reto ..... 141,1 x 77,9
-borda ............ 8,00 mm de altura ate o DENTE de 3,18 mm/lado
+CAIXA MASTER ..... 460 x 210 x 286 EXTERNAS - 6,0/lado = 448 x 198 x 274 de vao.
+                   3 x 2 x 5 = 30 modulos, 18,0 L, SOBRA ZERO nos tres eixos
+                   (o que resta sao 2,0 mm/eixo de folga de manuseio)
+                   E ELA que define borda, aspecto e passo desde a revisao 15
+passo ............ 54,0 mm (era 60). Alturas 56 / 110 / 164 / 218 mm
+piso elevado ..... 2,63 a 4,44 mm - o grau de liberdade que fecha 600 redondo
+borda do corpo ... 148,07 x 92,80 (maxima)   corpo reto ..... 141,6 x 86,3
+borda ............ 8,00 mm de altura ate o DENTE de 3,23 mm/lado
 web .............. 1,00 mm: face de baixo = dente, face de cima = DEGRAU interno
-boca do pote ..... 145,1 mm      face da saia ..... 144,2 mm (folga 0,45 por lado)
+boca do pote ..... 145.7 mm      face da saia ..... 144.8 mm (folga 0,45 por lado)
 parede da saia ... 1,20 mm       lingueta ......... 0,80 x 2,40, recuada 0,20/face
 aro em U ......... 2,80 x 3,10, perna 1,00 -> comprime 0,35 contra a parede
-saia+aro descem .. 6,60 mm       vao do deck ...... 141,8, recebe o fundo de 140,16
-tampa de PP ...... 148,1 x 89,5 mm com as 2 travas. 22,2 g. R$ 0,21 + aro 3,1 g
+saia+aro descem .. 6,60 mm       vao do deck ...... 142.4, recebe o fundo de 140.77
+tampa de PP ...... 148,7 x 98,0 mm com as 2 travas. 24,2 g. R$ 0,27 + aro 3,2 g
 lombadas ......... 9 TRANSVERSAIS sob o deck, passo 16,5, pista aberta 15,6 mm,
                    0,90 na raiz / 0,68 na ponta (3°/face), crista R0,34, I +2,49x,
                    1,01 g. Nenhuma celula fechada (a grade 7x4 fazia 18)
 farpa ............ 0,25/face na ponta da lingueta + bolsa de 1,40 x 0,95 no U
-tampa de teca .... placa maciça 144,2 x 81,0 x 5,00 mm, 37 g, CNC, sem molde
+tampa de teca .... placa maciça 144,8 x 89,5 x 5,00 mm, 42 g, CNC, sem molde
                    POUSA no degrau; corda redonda 1,40 em friso, 10,2 kgf
 tampa de bocal ... a mesma de PP + gargalo em ESTADIO 24 x 46 raio 11, subindo
                    14,00 mm (aro em +12,00). SEM CALHA desde a revisao 14.
-                   Maxima 148,1 x 89,5 - a MESMA da de PP. 24,0 g.
+                   Maxima 148,7 x 98,0 - a MESMA da de PP. 26,0 g.
                    Furo conico 3°/face, passagem 904 mm2 no pe (90% do aro).
                    Face externa com 3° de saida. ARESTA DO ARO VIVA (gota so
                    se solta de aresta). NAO EMPILHA.

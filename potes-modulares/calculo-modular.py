@@ -68,9 +68,11 @@ import math
 RHO_PP, RHO_SIL = 0.905e-3, 1.15e-3
 
 # ---- corpo ----
-ASP     = 1.75      # footprint: comprimento / largura (frente estreita)
+# ASP, M e COLAR_L nao sao mais digitados: saem da CAIXA MASTER, mais abaixo.
+# Ate a revisao 14 eram escolha (1,75 de aspecto, modulo de 60) e o footprint
+# era resolvido para o maior pote fechar 2400 ml com o fundo no nivel. Na 15 a
+# caixa da Natura/Avon inverteu isso.
 R_EXT   = 10.0      # raio de canto externo, na face externa da borda
-M       = 60.0      # modulo: 600 ml por modulo
 SAIDA   = 0.50      # saida por lado (graus)
 BASE_T  = 2.00      # espessura do fundo - IGUAL nos quatro, trava o passo
 WALL    = {1: 1.15, 2: 1.20, 3: 1.30, 4: 1.40}
@@ -155,6 +157,52 @@ TECA_SOB   = 0.65     # quanto a corda sobra do friso. Com SAIA_FOLGA de
 
 PRES    = {1: 0.42, 2: 0.45, 3: 0.48, 4: 0.50}   # t/cm2 de fechamento
 CICLO   = {1: 17, 2: 21, 3: 25, 4: 29}           # s
+
+# ===========================================================================
+# A CAIXA MASTER DA NATURA/AVON MANDA NO FOOTPRINT  (revisao 15)
+# ===========================================================================
+# Ate aqui o solver ia num sentido: escolhia-se aspecto e modulo, e o
+# footprint saia resolvido para o maior pote fechar 2400 ml com o fundo no
+# nivel. A caixa do maior cliente inverteu a seta. Ela forca TRES coisas de
+# uma vez:
+#     o PASSO  vem da altura util dividida pelos modulos da coluna;
+#     a BORDA  e o ASPECTO vem do piso, dividido pela grade.
+# Sobra um grau de liberdade so - o ELEV, o piso interno elevado -, e e ele
+# que fecha a capacidade em 600 redondo. O elev ja existia em linha() desde a
+# revisao 5; o que mudou e que ele deixou de ser zero no maior pote.
+#
+# POR QUE ISSO VALE A PENA: a algebra modular diz que pilha de S modulos tem
+# altura S*M + BASE_T, seja ela um pote de 4 modulos, dois de 2 ou quatro de
+# 1. Entao basta a altura util da caixa ser um numero inteiro de modulos mais
+# BASE_T e QUALQUER mix fecha exato. Com passo 60 nao era: a altura util da
+# 272 mm e 270 nao e multiplo de 60, e sobravam 44 mm - uma camada e meia de
+# pote pequeno, jogada fora por aritmetica.
+#
+# O QUE ISSO CUSTA, e esta registrado para nao se perder: o aspecto cai de
+# 1,75 para 1,60 (menos "frente estreita", que era pedido da revisao 5) e o
+# vao curto da boca sobe de 84,3 para 92,8 mm, o que deixa o painel 1,33x
+# mais flexivel - e o risco aberto do projeto e justamente a boca ovalizar e
+# soltar o aro em U. O prototipo responde isso, e agora pesa mais.
+CX_EXT, CY_EXT, CZ_EXT = 460.0, 210.0, 286.0   # a caixa, medidas EXTERNAS
+CHAPA    = 6.00     # parede do ondulado por lado (onda dupla). A linha de 600
+                    # aguenta de 5,5 a 6,5; so quebra em 7,0.
+FOLGA_CX = 2.00     # folga de manuseio por eixo. "Sem sobrar espacinho" nao
+                    # pode ser zero: o pote injetado tem +-0,3 mm, a caixa de
+                    # ondulado +-2, e produto que entra sem folga nao SAI.
+                    # Ela tambem absorve a incerteza da chapa.
+NX, NY, SMOD = 3, 2, 5     # 3 x 2 por camada, 5 modulos por coluna
+
+UTIL_X = CX_EXT - 2 * CHAPA - FOLGA_CX
+UTIL_Y = CY_EXT - 2 * CHAPA - FOLGA_CX
+UTIL_Z = CZ_EXT - 2 * CHAPA - FOLGA_CX
+# o que empilha na caixa e o CONJUNTO pote + tampa: a tampa passa TRAVA_FOLGA
+# do comprimento (a aba) e TRAVA_FOLGA + TRAVA_T + TRAVA_BULGE da largura,
+# porque as duas travas ficam nos lados COMPRIDOS - elas engrossam a largura,
+# nao o comprimento. Foi 1,6 mm de erro de cubagem na ficha da revisao 14.
+COLAR_L = UTIL_X / NX - 2 * TRAVA_FOLGA
+COLAR_W = UTIL_Y / NY - 2 * (TRAVA_FOLGA + TRAVA_T + TRAVA_BULGE)
+ASP     = COLAR_L / COLAR_W                   # ~1,60, era 1,75 digitado
+M       = (UTIL_Z - BASE_T) / SMOD            # 54,00, era 60 digitado
 
 T = math.tan(math.radians(SAIDA))
 
@@ -264,7 +312,25 @@ def linha(colar_l):
 
 
 def footprint():
-    """Borda em que o maior pote fecha 2400 ml com o fundo no nivel."""
+    """A borda, que desde a revisao 15 vem da CAIXA, nao de uma busca.
+
+    Antes esta funcao resolvia o footprint por bisseccao, procurando a borda
+    em que o maior pote fecha 2400 ml com o fundo no nivel (elev = 0). Agora a
+    caixa master forca a borda, e o elev deixou de ser zero: ele e o que ajusta
+    a capacidade para o numero redondo. footprint_livre() guarda a conta
+    antiga, que continua valendo como referencia - ela diz qual seria a borda
+    sem pagar fundo elevado nenhum.
+    """
+    return COLAR_L
+
+
+def footprint_livre():
+    """A borda que o maior pote pediria sem fundo elevado - a referencia.
+
+    A diferenca entre ela e COLAR_L e, em uma cota, o preco de obedecer a
+    caixa: quanto de parede a mais o projeto carrega para que o conjunto feche
+    a cubagem exata.
+    """
     lo, hi = 110.0, 230.0
     for _ in range(40):
         mid = (lo + hi) / 2
@@ -454,7 +520,7 @@ def main():
     colar_l, colar_w = p0['colar_l'], p0['colar_w']
 
     print("=" * 79)
-    print("REVISAO 10 - borda de 8 mm com DENTE, tampa de uma saia, aro em U")
+    print("REVISAO 15 - a CAIXA MASTER define o footprint e o passo")
     print("=" * 79)
     print(f"Corpo (medida maxima, face externa da borda) {colar_l:.1f} x {colar_w:.1f} mm")
     print(f"  (era 153,7 x 87,8 na revisao 8 - a borda oca custava 5,60 mm/lado,")

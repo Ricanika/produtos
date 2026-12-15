@@ -44,12 +44,14 @@ cm = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(cm)
 
 # ---- a caixa ----
-CX, CY, CZ = 460.0, 210.0, 286.0        # como o Ricardo passou, em mm
-# Folga de manuseio. "Sem sobrar nenhum espacinho" nao pode ser zero literal:
-# o pote injetado tem +-0,3 mm, a caixa de ondulado tem +-2 mm, e produto que
-# entra sem folga tambem nao SAI. Projeto-se para o nominal com esta folga, e
-# ela e por EIXO (metade de cada lado).
-FOLGA = 2.0
+# Desde a revisao 15 a caixa vive em calculo-modular.py, porque e de la que
+# saem o aspecto e o passo. Redefinir aqui era como ter duas reguas: este
+# arquivo continua sendo o ESTUDO (o que aconteceria com outra grade, outro S,
+# outra chapa), mas a cota de trabalho e uma so.
+CX = cm.CX_EXT - 2 * cm.CHAPA           # medida INTERNA da caixa
+CY = cm.CY_EXT - 2 * cm.CHAPA
+CZ = cm.CZ_EXT - 2 * cm.CHAPA
+FOLGA = cm.FOLGA_CX
 
 # ---- o que a tampa acrescenta ao pote, por lado ----
 # comprimento: so a folga da trava sobre a face externa da borda (a aba)
@@ -241,25 +243,30 @@ def main():
     print('CUBAGEM NA CAIXA MASTER DA NATURA/AVON - %.0f x %.0f x %.0f mm'
           % (CX, CY, CZ))
     print('=' * 97)
-    print('Hipotese: as medidas sao INTERNAS da caixa. Se forem externas, desconte')
-    print('a parede do ondulado (3 mm/lado em onda simples, 6 em dupla) e rode de novo -')
-    print('e so mudar CX, CY, CZ no topo deste arquivo.')
+    print('Caixa de %.0f x %.0f x %.0f EXTERNAS, menos %.1f mm/lado de ondulado (onda'
+          % (cm.CX_EXT, cm.CY_EXT, cm.CZ_EXT, cm.CHAPA))
+    print('dupla) -> o vao interno acima. A chapa e a cota a confirmar no desenho do')
+    print('fornecedor: a linha de 600 ml aguenta de 5,5 a 6,5 mm/lado e so quebra em 7,0.')
     print('Folga de manuseio reservada: %.1f mm por eixo (produto sem folga nao SAI).'
           % FOLGA)
     print('Modulo de cubagem = pote + TAMPA DE PP: %.2f x %.2f mm na malha.'
           % (cm.footprint() + 2 * OVER_L, cm.footprint() / cm.ASP + 2 * OVER_W))
 
     h = hoje()
-    print('\nA LINHA DE HOJE NESTA CAIXA (revisao 14, 148,06 x 89,47, passo 60)')
+    print('\nA LINHA DE HOJE NESTA CAIXA (revisao 15: a caixa e que define a linha)')
     print('  %d x %d por camada x %d empilhados = %d potes de 600 ml = %.1f L'
           % (h['nx'], h['ny'], h['S'], h['nx'] * h['ny'] * h['S'], h['litros']))
-    print('  SOBRA: %.1f mm no comprimento, %.1f na largura, %.1f na altura'
+    print('  SOBRA: %.2f mm no comprimento, %.2f na largura, %.2f na altura'
           % (h['sobra_x'], h['sobra_y'], h['sobra_z']))
-    vazio = 1 - (h['nx'] * h['pl'] * h['ny'] * h['pw']
-                 * (h['S'] * cm.M + cm.BASE_T)) / (CX * CY * CZ)
-    print('  %.0f%% do volume da caixa e ar fora do produto - e a altura e o pior:'
-          % (100 * vazio))
-    print('  %.1f mm perdidos, porque 284 nao e multiplo de 60.' % h['sobra_z'])
+    print('  (a sobra e a FOLGA DE MANUSEIO de %.1f mm/eixo, de proposito - '
+          'nao e desperdicio)' % FOLGA)
+    print('  ocupacao: %.0f%% do vao interno da caixa, %.0f%% do volume externo dela'
+          % (100 * h['litros'] * 1e6 / (CX * CY * CZ),
+             100 * h['litros'] * 1e6 / (cm.CX_EXT * cm.CY_EXT * cm.CZ_EXT)))
+    print('  (o resto e parede de pote, borda, e a folga de manuseio - nao e vao morto)')
+    print('  Com o passo 60 da revisao 14 sobravam 44,0 mm na altura, porque 270 nao')
+    print('  e multiplo de 60. Com %.1f a altura fecha exata e qualquer mix fecha junto.'
+          % cm.M)
 
     C = candidatos()
     print('\n%d arranjos em grade fecham a caixa EXATA nos tres eixos E dao um pote'

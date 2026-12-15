@@ -848,7 +848,13 @@ def main():
           f'corpo {CORPO_L:.1f} | boca {BOCA:.1f} | borda {BORDA_H:.0f} mm com dente '
           f'de {DENTE:.2f}')
 
-    perfis = {'seg': seg, 'pecas': {}}
+    # A caixa master vai no JSON, nao no HTML: o visualizador carregava copia
+    # propria das cotas dela, e copia de cota diverge na revisao seguinte.
+    # Aqui ela sai de calculo-modular.py, que e quem manda nelas desde a 15.
+    perfis = {'seg': seg, 'pecas': {},
+              'caixa': dict(ext=[cm.CX_EXT, cm.CY_EXT, cm.CZ_EXT], chapa=cm.CHAPA,
+                            folga=cm.FOLGA_CX, nx=cm.NX, ny=cm.NY, s=cm.SMOD,
+                            pack=[cm.UTIL_X / cm.NX, cm.UTIL_Y / cm.NY])}
     checar = []
     partido = []
     for n in (1, 2, 3, 4):

@@ -1,6 +1,6 @@
 # Linha Potes Retangulares Modulares em PP
 
-**Status:** estudo de viabilidade técnica · **Revisão 14** · 08/10/2026
+**Status:** estudo de viabilidade técnica · **Revisão 15** · 15/12/2026
 **Origem:** evolução do Projeto 115 do ERP ("Conjunto Potes Modular") · **Planta:** Nitron – Fábrica (CODPLP 1)
 
 Linha retangular em PP transparente, **parede reta com cantos arredondados**, quatro litragens
@@ -10,6 +10,63 @@ combinação empilhada chega à altura do maior.
 Todos os números de máquina, matéria-prima, custo e ferramental saíram do Sankhya, não de
 estimativa de catálogo. Fontes citadas em cada seção.
 
+> **Revisão 15 — a caixa master da Natura/Avon passou a definir o produto.**
+>
+> Até aqui o solver ia num sentido só: escolhia-se **aspecto** (1,75) e **módulo**
+> (60), e o footprint saía resolvido para o maior pote fechar 2400 ml com o fundo
+> no nível. A caixa do maior cliente inverteu a seta. Ela força **três** coisas de
+> uma vez:
+>
+> - o **passo** vem da altura útil dividida pelos módulos da coluna;
+> - a **borda** e o **aspecto** vêm do piso, dividido pela grade.
+>
+> Sobra **um** grau de liberdade: o `elev`, o piso interno elevado. Ele já existia
+> em `linha()` desde a revisão 5 — o que mudou é que deixou de ser zero no maior
+> pote. É ele que fecha a capacidade em 600 redondo.
+>
+> **O resultado.** Passo **54,0**, borda **148,07 × 92,80**, e a caixa fecha com
+> **sobra zero nos três eixos**. O que resta entre produto e papelão são os
+> 2,0 mm/eixo de folga de manuseio, de propósito: produto que entra sem folga
+> também não sai, e essa folga ainda absorve a incerteza da espessura da chapa.
+>
+> | | revisão 14 | revisão 15 |
+> |---|---:|---:|
+> | passo | 60,0 | **54,0** |
+> | borda | 147,46 × 84,27 | **148,07 × 92,80** |
+> | aspecto | 1,75 | 1,596 |
+> | alturas | 62 / 122 / 182 / 242 | **56 / 110 / 164 / 218** |
+> | escada de capacidades | 600/1200/1800/2400 | **igual** |
+> | módulos por caixa | 24 (14,4 L) | **30 (18,0 L)** |
+> | sobra na caixa | 15,8 / 31,1 / 44,0 mm | **0,00 / 0,00 / 0,00** |
+> | área projetada | 123 cm² | 137 cm² |
+> | fechamento | 114–136 t | 126–150 t |
+> | curso / molde do maior | 532 / 432 mm | **480 / 408 mm** |
+>
+> **Por que a altura fecha agora.** A álgebra modular diz que pilha de *S* módulos
+> tem altura `S × passo + 2,00`, seja ela um pote de 4 módulos, dois de 2 ou
+> quatro de 1. Basta a altura útil da caixa ser um número inteiro de módulos mais
+> 2,00 e **qualquer mix fecha exato** — seis potes de 2,4 L, trinta de 600 ml, ou
+> 2,4 L + 600 ml em cada coluna. Com passo 60 não era: a altura útil dá 270 mm e
+> 270 não é múltiplo de 60, então sobravam 44 mm. Uma camada e meia de pote
+> pequeno, jogada fora por aritmética.
+>
+> **O que custa, e está registrado para não se perder.** O aspecto cai de 1,75
+> para **1,60** — menos "frente estreita", que era pedido da revisão 5 — e o vão
+> curto da boca sobe de 84,3 para 92,8 mm, deixando o painel **1,34× mais
+> flexível**. O risco aberto do projeto é justamente a boca ovalizar e soltar o aro
+> em U: o protótipo responde isso, e agora pesa mais. Em material o preço é
+> pequeno: `footprint_livre()` diz que o maior pote pediria 147,28 mm sem fundo
+> elevado, então obedecer à caixa custou **0,78 mm** de borda. E o curso de
+> abertura do maior **caiu** de 532 para 480 mm — o 2,4 L ficou *mais fácil* de
+> moldar, não menos.
+>
+> **A cota a confirmar.** A caixa foi tomada como 460 × 210 × 286 **externas**,
+> menos 6,0 mm/lado de ondulado (onda dupla). A linha de 600 aguenta de 5,5 a
+> 6,5 mm/lado e só quebra em 7,0 — mas o número certo vem do desenho do
+> fornecedor, não de estimativa.
+>
+> ---
+>
 > **Revisão 14 — o bico saiu, o bocal subiu, e o fecho ficou alto pela saia.**
 >
 > *"Tire esse bico, e deixe mais alto o buraco e a tampinha do buraco deixe alto

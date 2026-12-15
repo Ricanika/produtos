@@ -114,10 +114,13 @@
 
   <header class="cartucho">
     <div class="cartucho-top">
-      <p class="eyebrow">Nitron · Estudo de viabilidade · Projeto 115 · Revisão 14</p>
+      <p class="eyebrow">Nitron · Estudo de viabilidade · Projeto 115 · Revisão 15</p>
       <h1>Potes retangulares modulares</h1>
       <p class="sub">Parede reta com cantos arredondados, quatro litragens de mantimento, três tampas e um só bocal. Empilhados em qualquer combinação, chegam à altura do maior. Geometria, encaixe, alocação de injetora e custo conferidos contra produção, compras e cadastro no ERP.</p>
       <div class="rev">
+        <b>Revisão 15 — a caixa master da Natura/Avon passou a definir o produto.</b> Até aqui o solver ia num sentido: escolhia-se aspecto (1,75) e módulo (60), e o footprint saía resolvido. A caixa do maior cliente inverteu a seta — ela força <strong>três</strong> coisas de uma vez: o <strong>passo</strong> vem da altura útil dividida pelos módulos da coluna, a <strong>borda</strong> e o <strong>aspecto</strong> vêm do piso dividido pela grade. Sobra um grau de liberdade só, o <strong>piso elevado</strong>, e é ele que fecha a capacidade em 600 redondo — ele já existia em <code>linha()</code> desde a revisão 5; o que mudou é que deixou de ser zero no maior pote. Resultado: <strong>passo 54,0</strong>, borda <strong>148,07 × 92,80</strong>, e a caixa fecha com <strong>sobra zero nos três eixos</strong> — 30 módulos, 18,0 L, contra 24 potes e 14,4 L. A escada de capacidades <strong>não mudou</strong>. O que mudou, e está registrado para não se perder: o aspecto cai de 1,75 para <strong>1,60</strong> (menos "frente estreita") e o vão curto da boca sobe de 84,3 para 92,8 mm, deixando o painel <strong>1,34× mais flexível</strong> — e o risco aberto do projeto é justamente a boca ovalizar e soltar o aro em U. O protótipo responde isso, e agora pesa mais. O preço em material é pequeno: a borda que o maior pote pediria sem fundo elevado seria 147,28, então obedecer a caixa custa <strong>0,78 mm</strong> de borda.
+      </p>
+      <p>
         <b>Revisão 14 — o bico saiu, o bocal subiu, o fecho ganhou saia.</b> <em>"Tire esse bico, e deixe mais alto o buraco e a tampinha do buraco deixe alto tmb."</em> A calha era a feição mais trabalhada da peça e saiu inteira — e isso <strong>soma</strong> em três frentes. (1) Ela era um balanço de <strong>16,7 mm fora da silhueta</strong>: a peça media 166,1 mm e agora volta a <strong>148,1</strong>, a mesma das outras duas tampas, o que devolve embalagem, palete e gôndola comuns. (2) Ela <em>amarrava</em> a altura do colar — o piso dela tinha de passar acima da aba, mínimo 7,30 mm. Sem calha a amarra sumiu, e é exatamente a cota pedida em seguida: o colar vai a <strong>14,00 mm</strong>. (3) Quem verte agora é o próprio bocal, e bocal alto verte melhor que raso pela razão de garrafa contra lata — o jato se forma longe da parede e não tem por onde voltar. <strong>O fecho ficou alto pela SAIA</strong>, que desce 9 mm por fora do colar, e isso não é estilo: crescer para cima daria um botão oco sobre tampo maciço, que é um <em>vazio fechado</em> que nenhum macho forma, ou um botão maciço de 4 mm que chupa na face que se vê. Casca de tampa tem de abrir para baixo em todo ponto. A saia é a altura, é uma <strong>pega de 13 cm²</strong> (contra a crista de 4 × 1,5 mm da revisão 13) e deixa 5 mm de pescoço à vista. E colar alto pagou <strong>curso</strong>: o cone do furo caiu de 5° para 3° (5° em 14 mm estrangularia o furo em 2,7 mm), mas o plug desce 9 mm em vez de 5 e a banda de vedação foi de 2,86 para <strong>4,71 mm</strong>.
       </p>
       <p>
@@ -151,7 +154,7 @@
     <div class="cartucho-grid">
       <div class="campo"><div class="k">Material corpo</div><div class="v">PP transparente</div></div>
       <div class="campo"><div class="k">Módulo</div><div class="v">60 mm</div></div>
-      <div class="campo"><div class="k">Borda / corpo</div><div class="v">147,5 / 141,1 mm</div></div>
+      <div class="campo"><div class="k">Borda / corpo</div><div class="v">148,1 / 141,6 mm</div></div>
       <div class="campo"><div class="k">Saída / canto</div><div class="v">0,5° · R10</div></div>
       <div class="campo"><div class="k">Tampas</div><div class="v">Teca + 2 PP</div></div>
     </div>
@@ -181,38 +184,38 @@
         </g>
 
         <!-- 600 ml -->
-        <path d="M 52.5 300.0 L 52.0 246.0 L 48.8 246.0 L 48.8 238.6 L 49.4 238.0 L 195.7 238.0 L 196.3 238.6 L 196.3 246.0 L 193.1 246.0 L 192.6 300.0 Z" fill="url(#hatch)" stroke="var(--pp)" stroke-width="1.3"/>
-        <line x1="50.0" y1="245.0" x2="195.1" y2="245.0" stroke="var(--cota)" stroke-width=".7" stroke-dasharray="3 2"/>
-        <rect x="47.7" y="229.0" width="149.7" height="9.0" fill="var(--verde)"/>
-        <text x="122.6" y="320" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="var(--ink)">600 ml</text>
-        <text x="122.6" y="332" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">1 M · 62,0 mm</text>
+        <path d="M 52.4 300.0 L 52.0 252.0 L 48.8 252.0 L 48.8 244.6 L 49.4 244.0 L 196.2 244.0 L 196.8 244.6 L 196.8 252.0 L 193.6 252.0 L 193.2 300.0 Z" fill="url(#hatch)" stroke="var(--pp)" stroke-width="1.3"/>
+        <line x1="50.0" y1="251.0" x2="195.6" y2="251.0" stroke="var(--cota)" stroke-width=".7" stroke-dasharray="3 2"/>
+        <rect x="47.7" y="235.0" width="150.3" height="9.0" fill="var(--verde)"/>
+        <text x="122.8" y="320" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="var(--ink)">600 ml</text>
+        <text x="122.8" y="332" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">1 M · 56,0 mm</text>
 
         <!-- 1,2 L -->
-        <path d="M 205.0 300.0 L 204.0 186.0 L 200.8 186.0 L 200.8 178.6 L 201.4 178.0 L 347.7 178.0 L 348.3 178.6 L 348.3 186.0 L 345.1 186.0 L 344.1 300.0 Z" fill="url(#hatch)" stroke="var(--pp)" stroke-width="1.3"/>
-        <line x1="202.0" y1="185.0" x2="347.1" y2="185.0" stroke="var(--cota)" stroke-width=".7" stroke-dasharray="3 2"/>
-        <rect x="199.7" y="169.0" width="149.7" height="9.0" fill="var(--verde)"/>
-        <text x="274.6" y="320" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="var(--ink)">1,2 L</text>
-        <text x="274.6" y="332" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">2 M · 122,0 mm</text>
+        <path d="M 204.9 300.0 L 204.0 198.0 L 200.8 198.0 L 200.8 190.6 L 201.4 190.0 L 348.2 190.0 L 348.8 190.6 L 348.8 198.0 L 345.6 198.0 L 344.7 300.0 Z" fill="url(#hatch)" stroke="var(--pp)" stroke-width="1.3"/>
+        <line x1="202.0" y1="197.0" x2="347.6" y2="197.0" stroke="var(--cota)" stroke-width=".7" stroke-dasharray="3 2"/>
+        <rect x="199.7" y="181.0" width="150.3" height="9.0" fill="var(--verde)"/>
+        <text x="274.8" y="320" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="var(--ink)">1,2 L</text>
+        <text x="274.8" y="332" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">2 M · 110,0 mm</text>
 
         <!-- 1,8 L -->
-        <path d="M 357.5 300.0 L 356.0 126.0 L 352.8 126.0 L 352.8 118.6 L 353.4 118.0 L 499.7 118.0 L 500.3 118.6 L 500.3 126.0 L 497.1 126.0 L 495.6 300.0 Z" fill="url(#hatch)" stroke="var(--pp)" stroke-width="1.3"/>
-        <line x1="354.0" y1="125.0" x2="499.1" y2="125.0" stroke="var(--cota)" stroke-width=".7" stroke-dasharray="3 2"/>
-        <rect x="351.7" y="109.0" width="149.7" height="9.0" fill="var(--verde)"/>
-        <text x="426.6" y="320" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="var(--ink)">1,8 L</text>
-        <text x="426.6" y="332" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">3 M · 182,0 mm</text>
+        <path d="M 357.4 300.0 L 356.0 144.0 L 352.8 144.0 L 352.8 136.6 L 353.4 136.0 L 500.2 136.0 L 500.8 136.6 L 500.8 144.0 L 497.6 144.0 L 496.2 300.0 Z" fill="url(#hatch)" stroke="var(--pp)" stroke-width="1.3"/>
+        <line x1="354.0" y1="143.0" x2="499.6" y2="143.0" stroke="var(--cota)" stroke-width=".7" stroke-dasharray="3 2"/>
+        <rect x="351.7" y="127.0" width="150.3" height="9.0" fill="var(--verde)"/>
+        <text x="426.8" y="320" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="var(--ink)">1,8 L</text>
+        <text x="426.8" y="332" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">3 M · 164,0 mm</text>
 
         <!-- 2,4 L -->
-        <path d="M 510.0 300.0 L 508.0 66.0 L 504.8 66.0 L 504.8 58.6 L 505.4 58.0 L 651.7 58.0 L 652.3 58.6 L 652.3 66.0 L 649.1 66.0 L 647.1 300.0 Z" fill="url(#hatch)" stroke="var(--pp)" stroke-width="1.3"/>
-        <line x1="506.0" y1="65.0" x2="651.1" y2="65.0" stroke="var(--cota)" stroke-width=".7" stroke-dasharray="3 2"/>
-        <rect x="503.7" y="49.0" width="149.7" height="9.0" fill="var(--verde)"/>
-        <text x="578.6" y="320" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="var(--ink)">2,4 L</text>
-        <text x="578.6" y="332" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">4 M · 242,0 mm</text>
+        <path d="M 509.8 300.0 L 508.0 90.0 L 504.8 90.0 L 504.8 82.6 L 505.4 82.0 L 652.2 82.0 L 652.8 82.6 L 652.8 90.0 L 649.6 90.0 L 647.8 300.0 Z" fill="url(#hatch)" stroke="var(--pp)" stroke-width="1.3"/>
+        <line x1="506.0" y1="89.0" x2="651.6" y2="89.0" stroke="var(--cota)" stroke-width=".7" stroke-dasharray="3 2"/>
+        <rect x="503.7" y="73.0" width="150.3" height="9.0" fill="var(--verde)"/>
+        <text x="578.8" y="320" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="var(--ink)">2,4 L</text>
+        <text x="578.8" y="332" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">4 M · 218,0 mm</text>
 
         <g stroke="var(--cota)" stroke-width="1">
-          <line x1="504.8" y1="40" x2="652.3" y2="40"/><line x1="504.8" y1="36" x2="504.8" y2="44"/><line x1="652.3" y1="36" x2="652.3" y2="44"/>
+          <line x1="504.8" y1="40" x2="652.8" y2="40"/><line x1="504.8" y1="36" x2="504.8" y2="44"/><line x1="652.8" y1="36" x2="652.8" y2="44"/>
         </g>
-        <text x="578.6" y="32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--cota)">borda 147,5 mm</text>
-        <text x="52" y="32" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">corpo reto 141,1 mm · rodapé reto (IML)</text>
+        <text x="578.8" y="32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--cota)">borda 148,1 mm</text>
+        <text x="52" y="32" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">corpo reto 141,6 mm · rodapé reto (IML)</text>
         <text x="52" y="44" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">borda 8,0 mm de altura · dente de 3,2 mm/lado na base dela</text>
       </svg>
 
@@ -228,10 +231,10 @@
       <table>
         <thead><tr><th>Tamanho</th><th>Altura</th><th>Passo</th><th>Corpo reto</th><th>Fundo externo</th><th>Elev. fundo</th><th>Parede</th><th>Peso</th><th>Resina</th></tr></thead>
         <tbody>
-          <tr><td class="tam">600 ml</td><td class="num">62,0 mm</td><td class="num">60</td><td class="num">141,1 × 77,9</td><td class="num">140,16</td><td class="num">3,15 mm</td><td class="num">1,15 mm</td><td class="num">47,1 g</td><td class="num">R$ 0,52</td></tr>
-          <tr><td class="tam">1,2 L</td><td class="num">122,0 mm</td><td class="num">120</td><td class="num">141,1 × 77,9</td><td class="num">139,12</td><td class="num">4,00 mm</td><td class="num">1,20 mm</td><td class="num">74,8 g</td><td class="num">R$ 0,83</td></tr>
-          <tr><td class="tam">1,8 L</td><td class="num">182,0 mm</td><td class="num">180</td><td class="num">141,1 × 77,9</td><td class="num">138,07</td><td class="num">2,96 mm</td><td class="num">1,30 mm</td><td class="num">107,7 g</td><td class="num">R$ 1,20</td></tr>
-          <tr><td class="tam">2,4 L</td><td class="num">242,0 mm</td><td class="num">240</td><td class="num">141,1 × 77,9</td><td class="num">137,02</td><td class="num">0,00 mm</td><td class="num">1,40 mm</td><td class="num">144,7 g</td><td class="num">R$ 1,61</td></tr>
+          <tr><td class="tam">600 ml</td><td class="num">56,0 mm</td><td class="num">54</td><td class="num">141,6 × 86,3</td><td class="num">140,16</td><td class="num">3,15 mm</td><td class="num">1,15 mm</td><td class="num">47,1 g</td><td class="num">R$ 0,52</td></tr>
+          <tr><td class="tam">1,2 L</td><td class="num">110,0 mm</td><td class="num">108</td><td class="num">141,6 × 86,3</td><td class="num">139,12</td><td class="num">4,00 mm</td><td class="num">1,20 mm</td><td class="num">74,8 g</td><td class="num">R$ 0,83</td></tr>
+          <tr><td class="tam">1,8 L</td><td class="num">164,0 mm</td><td class="num">162</td><td class="num">141,6 × 86,3</td><td class="num">138,07</td><td class="num">2,96 mm</td><td class="num">1,30 mm</td><td class="num">107,7 g</td><td class="num">R$ 1,20</td></tr>
+          <tr><td class="tam">2,4 L</td><td class="num">218,0 mm</td><td class="num">216</td><td class="num">141,6 × 86,3</td><td class="num">137,02</td><td class="num">0,00 mm</td><td class="num">1,40 mm</td><td class="num">144,7 g</td><td class="num">R$ 1,61</td></tr>
         </tbody>
       </table>
     </div>
@@ -267,40 +270,40 @@
             <line x1="0" y1="0" x2="0" y2="5" stroke="var(--pp)" stroke-width="1" opacity=".5"/>
           </pattern>
         </defs>
-        <path d="M 62.0 161.0 L 103.4 161.0 L 103.4 90.6 L 172.7 90.6 L 172.7 117.0 L 129.8 117.0 L 129.8 194.0 L 125.4 194.0 L 125.4 228.1 L 130.9 228.1 L 130.9 239.1 L 125.4 246.8 L 107.8 246.8 L 102.3 239.1 L 102.3 228.1 L 107.8 228.1 L 107.8 194.0 L 103.4 194.0 L 62.0 194.0 Z" fill="var(--verde)" opacity=".55"/>
-        <path d="M 62.0 161.0 L 103.4 161.0 L 103.4 90.6 L 172.7 90.6 L 172.7 117.0 L 129.8 117.0 L 129.8 194.0 L 125.4 194.0 L 125.4 228.1 L 130.9 228.1 L 130.9 239.1 L 125.4 246.8 L 107.8 246.8 L 102.3 239.1 L 102.3 228.1 L 107.8 228.1 L 107.8 194.0 L 103.4 194.0 L 62.0 194.0 Z" fill="none" stroke="var(--verde)" stroke-width="1.5"/>
-        <path d="M 172.7 90.6 L 172.7 293.0 L 147.0 293.0 L 147.0 304.0 L 177.1 330.4 L 205.7 425.0 L 223.3 405.2 L 190.3 310.6 L 190.3 90.6 Z" fill="var(--verde)" opacity=".8"/>
-        <path d="M 172.7 90.6 L 172.7 293.0 L 147.0 293.0 L 147.0 304.0 L 177.1 330.4 L 205.7 425.0 L 223.3 405.2 L 190.3 310.6 L 190.3 90.6 Z" fill="none" stroke="var(--verde)" stroke-width="1.5"/>
-        <path d="M 147.4 194.0 L 147.4 262.2 L 85.8 262.2 L 85.8 194.0 L 107.8 194.0 L 107.8 225.9 L 101.2 225.9 L 101.2 246.8 L 132.0 246.8 L 132.0 225.9 L 125.4 225.9 L 125.4 194.0 Z" fill="var(--tpe)"/>
+        <path d="M 62.0 161.0 L 110.0 161.0 L 110.0 90.6 L 179.3 90.6 L 179.3 117.0 L 136.4 117.0 L 136.4 194.0 L 132.0 194.0 L 132.0 228.1 L 137.5 228.1 L 137.5 239.1 L 132.0 246.8 L 114.4 246.8 L 108.9 239.1 L 108.9 228.1 L 114.4 228.1 L 114.4 194.0 L 110.0 194.0 L 62.0 194.0 Z" fill="var(--verde)" opacity=".55"/>
+        <path d="M 62.0 161.0 L 110.0 161.0 L 110.0 90.6 L 179.3 90.6 L 179.3 117.0 L 136.4 117.0 L 136.4 194.0 L 132.0 194.0 L 132.0 228.1 L 137.5 228.1 L 137.5 239.1 L 132.0 246.8 L 114.4 246.8 L 108.9 239.1 L 108.9 228.1 L 114.4 228.1 L 114.4 194.0 L 110.0 194.0 L 62.0 194.0 Z" fill="none" stroke="var(--verde)" stroke-width="1.5"/>
+        <path d="M 179.3 90.6 L 179.3 293.0 L 153.6 293.0 L 153.6 304.0 L 183.7 330.4 L 212.3 425.0 L 229.9 405.2 L 196.9 310.6 L 196.9 90.6 Z" fill="var(--verde)" opacity=".8"/>
+        <path d="M 179.3 90.6 L 179.3 293.0 L 153.6 293.0 L 153.6 304.0 L 183.7 330.4 L 212.3 425.0 L 229.9 405.2 L 196.9 310.6 L 196.9 90.6 Z" fill="none" stroke="var(--verde)" stroke-width="1.5"/>
+        <path d="M 154.0 194.0 L 154.0 262.2 L 92.4 262.2 L 92.4 194.0 L 114.4 194.0 L 114.4 225.9 L 107.8 225.9 L 107.8 246.8 L 138.6 246.8 L 138.6 225.9 L 132.0 225.9 L 132.0 194.0 Z" fill="var(--tpe)"/>
         <path d="M 184.1 194.0 L 186.5 239.3 L 186.5 240.3 L 186.7 241.2 L 187.0 242.2 L 187.5 243.0 L 188.0 243.9 L 188.7 244.6 L 189.4 245.2 L 190.2 245.8 L 191.1 246.2 L 192.1 246.5 L 193.0 246.7 L 194.0 246.8 L 195.0 246.7 L 195.9 246.5 L 196.9 246.2 L 197.8 245.8 L 198.6 245.2 L 199.3 244.6 L 200.0 243.9 L 200.5 243.0 L 201.0 242.2 L 201.3 241.2 L 201.5 240.3 L 201.5 239.3 L 203.9 194.0 Z" fill="var(--verde)" opacity=".8" stroke="var(--verde)" stroke-width="1.2"/>
-        <path d="M 139.7 271.0 L 139.7 130.2 L 140.7 125.1 L 143.6 120.9 L 147.9 118.0 L 152.9 117.0 L 158.0 118.0 L 162.2 120.9 L 165.1 125.1 L 166.1 130.2 L 166.1 293.0 L 96.2 293.0 L 96.2 425.0 L 70.9 425.0 L 70.9 271.0 Z" fill="url(#hb)" stroke="var(--pp)" stroke-width="1.8"/>
-        <path d="M 85.8 161.0 L 85.8 40.0 L 62.0 40.0 L 62.0 161.0 Z" fill="url(#hb)" stroke="var(--pp)" stroke-width="1.8"/>
+        <path d="M 146.3 271.0 L 146.3 130.2 L 147.3 125.1 L 150.2 120.9 L 154.5 118.0 L 159.5 117.0 L 164.6 118.0 L 168.9 120.9 L 171.7 125.1 L 172.7 130.2 L 172.7 293.0 L 101.6 293.0 L 101.6 425.0 L 76.3 425.0 L 76.3 271.0 Z" fill="url(#hb)" stroke="var(--pp)" stroke-width="1.8"/>
+        <path d="M 92.4 161.0 L 92.4 40.0 L 62.0 40.0 L 62.0 161.0 Z" fill="url(#hb)" stroke="var(--pp)" stroke-width="1.8"/>
         <g stroke="var(--cota)" stroke-width=".9" fill="none">
-          <path d="M 131.1 293.0 L 250 293.0 L 262 44.0"/>
-          <path d="M 139.7 271.0 L 250 271.0 L 262 108.0"/>
-          <path d="M 147.0 298.5 L 250 298.5 L 262 174.0"/>
-          <path d="M 147.4 228.1 L 250 228.1 L 262 240.0"/>
-          <path d="M 130.9 233.6 L 250 233.6 L 262 296.0"/>
+          <path d="M 137.2 293.0 L 250 293.0 L 262 44.0"/>
+          <path d="M 146.3 271.0 L 250 271.0 L 262 108.0"/>
+          <path d="M 153.6 298.5 L 250 298.5 L 262 174.0"/>
+          <path d="M 154.0 228.1 L 250 228.1 L 262 240.0"/>
+          <path d="M 137.5 233.6 L 250 233.6 L 262 296.0"/>
           <path d="M 203.9 220.4 L 250 220.4 L 262 352.0"/>
-          <path d="M 103.4 161.0 L 250 161.0 L 262 400.0"/>
-          <path d="M 96.2 381.0 L 250 381.0 L 262 432.0"/>
+          <path d="M 110.0 161.0 L 250 161.0 L 262 400.0"/>
+          <path d="M 101.6 381.0 L 250 381.0 L 262 432.0"/>
         </g>
         <g fill="var(--cota)">
-          <circle cx="131.1" cy="293.0" r="3"/>
-          <circle cx="139.7" cy="271.0" r="3"/>
-          <circle cx="147.0" cy="298.5" r="3"/>
-          <circle cx="147.4" cy="228.1" r="3"/>
-          <circle cx="130.9" cy="233.6" r="3"/>
+          <circle cx="137.2" cy="293.0" r="3"/>
+          <circle cx="146.3" cy="271.0" r="3"/>
+          <circle cx="153.6" cy="298.5" r="3"/>
+          <circle cx="154.0" cy="228.1" r="3"/>
+          <circle cx="137.5" cy="233.6" r="3"/>
           <circle cx="203.9" cy="220.4" r="3"/>
-          <circle cx="103.4" cy="161.0" r="3"/>
-          <circle cx="96.2" cy="381.0" r="3"/>
+          <circle cx="110.0" cy="161.0" r="3"/>
+          <circle cx="101.6" cy="381.0" r="3"/>
         </g>
         <g font-family="IBM Plex Mono, monospace" font-size="12">
           <text x="268" y="48" fill="var(--cota)">O DENTE</text>
-          <text x="268" y="63" font-size="11" fill="var(--ink-2)">face de BAIXO do web, 3.18 mm/lado</text>
+          <text x="268" y="63" font-size="11" fill="var(--ink-2)">face de BAIXO do web, 3.23 mm/lado</text>
           <text x="268" y="77" font-size="10.5" fill="var(--muted)">a parede da borda esta em cima dele: e material, nao aba flutuando</text>
           <text x="268" y="112" fill="var(--cota)">DEGRAU INTERNO</text>
-          <text x="268" y="127" font-size="11" fill="var(--ink-2)">face de CIMA do web, 3.13 mm/lado</text>
+          <text x="268" y="127" font-size="11" fill="var(--ink-2)">face de CIMA do web, 3.18 mm/lado</text>
           <text x="268" y="141" font-size="10.5" fill="var(--muted)">e nele que a placa de teca pousa - e isso fixa os 5.00 mm dela</text>
           <text x="268" y="178" fill="var(--cota)">GANCHO DA TRAVA</text>
           <text x="268" y="193" font-size="11" fill="var(--ink-2)">avanca 0.80 mm sob o dente (25% dele)</text>
@@ -313,12 +316,12 @@
           <text x="268" y="329" font-size="10.5" fill="var(--muted)">entra por rampa de 36°, sai por degrau de 90°</text>
           <text x="268" y="356" fill="var(--cota)">MINI LOMBADA</text>
           <text x="268" y="371" font-size="11" fill="var(--ink-2)">0.90 na raiz, 0.68 na ponta, crista R0.34</text>
-          <text x="268" y="385" font-size="10.5" fill="var(--muted)">9 TRANSVERSAIS de pista aberta 15.6 mm, saida 3°, I sobe 2.49x</text>
+          <text x="268" y="385" font-size="10.5" fill="var(--muted)">9 TRANSVERSAIS de pista aberta 15.6 mm, saida 3°, I sobe 2.48x</text>
           <text x="268" y="404" fill="var(--cota)">PLANO MODULAR</text>
           <text x="268" y="419" font-size="11" fill="var(--ink-2)">topo do deck, 2.0 mm abaixo do topo da borda</text>
           <text x="268" y="433" font-size="10.5" fill="var(--muted)">recebe o FUNDO RETO do pote de cima - nao ha pe</text>
           <text x="268" y="436" fill="var(--cota)">CORPO RETO</text>
-          <text x="268" y="451" font-size="11" fill="var(--ink-2)">141.1 mm, secao constante ate o fundo</text>
+          <text x="268" y="451" font-size="11" fill="var(--ink-2)">141.6 mm, secao constante ate o fundo</text>
           <text x="268" y="465" font-size="10.5" fill="var(--muted)">saida de 0,5° - ver SAIDA DE EXTRACAO no calculo</text>
         </g>
         <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">
@@ -404,7 +407,7 @@
         <table>
           <thead><tr><th>Saída/lado</th><th>Footprint</th><th>Fundo do 2,4 L</th><th>Conicidade</th><th>Pilha de 6</th><th>IML</th></tr></thead>
           <tbody>
-            <tr class="destaque"><td class="tam">0,5°</td><td class="num">147,5 × 84,3</td><td class="num">137,0 mm</td><td class="num">2,9%</td><td class="num">1049 mm</td><td class="num">ok — é o de hoje</td></tr>
+            <tr class="destaque"><td class="tam">0,5°</td><td class="num">148,1 × 92,8</td><td class="num">138,0 mm</td><td class="num">2,9%</td><td class="num">1049 mm</td><td class="num">ok — é o de hoje</td></tr>
             <tr><td class="tam">1,0°</td><td class="num">148,9 × 85,1</td><td class="num">135,3 mm</td><td class="num">5,7%</td><td class="num">648 mm</td><td class="num">não</td></tr>
             <tr><td class="tam">1,5°</td><td class="num">150,3 × 85,9</td><td class="num">133,5 mm</td><td class="num">8,4%</td><td class="num">514 mm</td><td class="num">não</td></tr>
             <tr><td class="tam">2,0°</td><td class="num">151,6 × 86,6</td><td class="num">131,8 mm</td><td class="num">11,0%</td><td class="num">447 mm</td><td class="num">não</td></tr>
@@ -460,8 +463,8 @@
           <tr class="destaque"><td>Vedação</td><td class="num">corda de silicone em friso usinado</td><td class="num"><strong>aro em U</strong> calçado na lingueta</td><td class="num">o mesmo aro em U + <strong>plug cônico de 9 mm</strong></td></tr>
           <tr><td>Retenção</td><td class="num">só atrito do aro</td><td class="num">trava geométrica: abrir exige 0,80 mm</td><td class="num">as mesmas duas travas</td></tr>
           <tr><td>Plano modular</td><td class="num">o topo da placa, <em>apoiada no degrau</em></td><td class="num">o topo do deck</td><td class="num"><strong>não empilha</strong> — liberado</td></tr>
-          <tr><td>Medida máxima</td><td class="num">144,2 × 81,0 mm</td><td class="num">148,1 × 89,5 mm</td><td class="num">148,1 × 89,5 mm — <strong>a mesma</strong> da de PP</td></tr>
-          <tr><td>Peso / custo</td><td class="num">37 g em teca · CNC, sem molde</td><td class="num">22,2 g · R$ 0,21 em PP RP 141</td><td class="num">24,0 + 4,9 g · molde novo</td></tr>
+          <tr><td>Medida máxima</td><td class="num">144,8 × 89,5 mm</td><td class="num">148,7 × 98,0 mm</td><td class="num">148,7 × 98,0 mm — <strong>a mesma</strong> da de PP</td></tr>
+          <tr><td>Peso / custo</td><td class="num">42 g em teca · CNC, sem molde</td><td class="num">24,2 g · R$ 0,27 em PP RP 141</td><td class="num">26,0 + 4,9 g · molde novo</td></tr>
         </tbody>
       </table>
     </div>
@@ -469,7 +472,7 @@
     <div class="veredito" style="margin-top:26px">
       <span class="status s-ok">Nada de contra-saída</span>
       <h3>O dente está no topo, que é onde a cavidade já é mais larga</h3>
-      <p>Descendo por fora, a peça <strong>só estreita</strong>: 147,5 (borda) → 141,1 (corpo) → 137,0 (fundo do 2,4 L). Por dentro também: 145,1 (boca) → 138,8 (corpo). O dente não é uma canaleta no meio da parede — é o degrau do topo, e a peça sai reta da cavidade. Vale dizer porque “dente em toda a volta” soa como contra-saída, e nesta posição não é.</p>
+      <p>Descendo por fora, a peça <strong>só estreita</strong>: 148,1 (borda) → 141,6 (corpo) → 137,9 (fundo do 2,4 L). Por dentro também: 145,1 (boca) → 138,8 (corpo). O dente não é uma canaleta no meio da parede — é o degrau do topo, e a peça sai reta da cavidade. Vale dizer porque “dente em toda a volta” soa como contra-saída, e nesta posição não é.</p>
     </div>
 
     <div class="notas" style="margin-top:26px">
@@ -537,27 +540,27 @@
         <p>Com a borda de 12 mm a placa fica <strong>embutida</strong>: a madeira aparece 2,0 mm abaixo do aro, emoldurada por ele. E o topo da placa continua sendo o plano modular — nada a usinar, como na revisão 7.</p>
       </div>
       <div class="nota">
-        <span class="status s-alerta">Decisão em aberto</span>
+        <span class="status s-ok">Resolvido na revisão 15</span>
         <h3>A tampa come volume</h3>
         <p>Capacidade é de <strong>borda</strong>, como manda o setor. A placa desce 2,0 mm (plano modular) mais a espessura, e como ela caiu de 8,0 para 5,0 mm agora leva <strong>81 ml</strong> do pote de 600 — <strong>14%</strong>, contra 19% na revisão 8. Melhorou sem ninguém pedir, mas a decisão continua aberta desde a revisão 7: rotular por borda ou re-resolver a linha para capacidade útil?</p>
       </div>
     </div>
 
     <div class="section-head"><span class="n">05</span><h2>Validação nas injetoras</h2></div>
-    <p class="lede">Os quatro corpos têm a mesma área projetada — <strong>123 cm²</strong>, a silhueta da borda com os cantos descontados — e pedem <strong>114 a 136 t</strong> com duas cavidades (eram 124 a 147 na revisão 8: o footprint menor tirou 11 cm²). <strong>O 600 ml chegou perto de voltar à classe de 160 t e não voltou:</strong> a 114 t ele usaria <strong>71,3%</strong> dela, e a regra da casa é não passar de 70%. Faltaram 2 t. Continua em 200 t — mas agora por uma margem que uma segunda cavidade ou uma revisão de parede pode virar. <strong>O que decide a máquina não é tonelagem, é profundidade</strong>, e a prova de que o parque aguenta não é catálogo: é peça de geometria equivalente rodando hoje.</p>
+    <p class="lede">Os quatro corpos têm a mesma área projetada — <strong>137 cm²</strong>, a silhueta da borda com os cantos descontados — e pedem <strong>126 a 156 t</strong> com duas cavidades (eram 124 a 147 na revisão 8: o footprint menor tirou 11 cm²). <strong>O 600 ml chegou perto de voltar à classe de 160 t e não voltou:</strong> a 114 t ele usaria <strong>71,3%</strong> dela, e a regra da casa é não passar de 70%. Faltaram 2 t. Continua em 200 t — mas agora por uma margem que uma segunda cavidade ou uma revisão de parede pode virar. <strong>O que decide a máquina não é tonelagem, é profundidade</strong>, e a prova de que o parque aguenta não é catálogo: é peça de geometria equivalente rodando hoje.</p>
 
     <div class="maquinas">
       <div class="maq"><span class="cap">600 ml</span><span class="classe">200 t</span>
-        <span class="lista"><b>INJ 1–6, 19–22, 35, 37</b> · 114 t · curso 136 mm · molde 252 mm
+        <span class="lista"><b>INJ 1–6, 19–22, 35, 37</b> · 126 t · curso 123 mm · molde 246 mm
           <span class="prova">equivalente: pote hermético peq. 176-C, ciclo medido 16,7 s</span></span></div>
       <div class="maq"><span class="cap">1,2 L</span><span class="classe">200 t</span>
-        <span class="lista"><b>INJ 1–6, 19–22, 35, 37</b> · 122 t · curso 268 mm · molde 312 mm
+        <span class="lista"><b>INJ 1–6, 19–22, 35, 37</b> · 135 t · curso 242 mm · molde 300 mm
           <span class="prova">equivalente: modular 450 ml (320-C) na INJ 37 · 2 L rosca (238-C) na INJ 1 e 22</span></span></div>
       <div class="maq"><span class="cap">1,8 L</span><span class="classe">250 t</span>
-        <span class="lista"><b>INJ 23–28, 38, 39</b> · 130 t · curso 400 mm · molde 372 mm
+        <span class="lista"><b>INJ 23–28, 38, 39</b> · 144 t · curso 361 mm · molde 354 mm
           <span class="prova">equivalente: modular 1,2 L (322-C) na INJ 25 · pote 3 L (239-C) na INJ 24 e 27</span></span></div>
       <div class="maq"><span class="cap">2,4 L</span><span class="classe">380 t</span>
-        <span class="lista"><b>INJ 31, 32, 33</b> · 136 t · curso 532 mm · molde 432 mm
+        <span class="lista"><b>INJ 31, 32, 33</b> · 150 t · curso 480 mm · molde 408 mm
           <span class="prova">equivalente: modular 2,4 L (323-C) na INJ 33 · pote alto 5,8 L (237-C) na INJ 31 e 33</span></span></div>
     </div>
 
@@ -586,10 +589,10 @@
       <table>
         <thead><tr><th>Tamanho</th><th>Ciclo est.</th><th>pç/h (2 cav)</th><th>pç/mês</th><th>Injeção</th><th>L/t</th><th>Arroz</th><th>Feijão</th></tr></thead>
         <tbody>
-          <tr><td class="tam">600 ml</td><td class="num">17 s</td><td class="num">424</td><td class="num">186 mil</td><td class="num">136 cm³</td><td class="num">116</td><td class="num">0,51 kg</td><td class="num">0,48 kg</td></tr>
-          <tr><td class="tam">1,2 L</td><td class="num">21 s</td><td class="num">343</td><td class="num">151 mil</td><td class="num">208 cm³</td><td class="num">161</td><td class="num">1,02 kg</td><td class="num">0,96 kg</td></tr>
-          <tr><td class="tam">1,8 L</td><td class="num">25 s</td><td class="num">288</td><td class="num">127 mil</td><td class="num">292 cm³</td><td class="num">195</td><td class="num">1,53 kg</td><td class="num">1,44 kg</td></tr>
-          <tr><td class="tam">2,4 L</td><td class="num">29 s</td><td class="num">248</td><td class="num">109 mil</td><td class="num">388 cm³</td><td class="num">224</td><td class="num">2,04 kg</td><td class="num">1,92 kg</td></tr>
+          <tr><td class="tam">600 ml</td><td class="num">17 s</td><td class="num">424</td><td class="num">186 mil</td><td class="num">122 cm³</td><td class="num">110</td><td class="num">0,51 kg</td><td class="num">0,48 kg</td></tr>
+          <tr><td class="tam">1,2 L</td><td class="num">21 s</td><td class="num">343</td><td class="num">151 mil</td><td class="num">189 cm³</td><td class="num">151</td><td class="num">1,02 kg</td><td class="num">0,96 kg</td></tr>
+          <tr><td class="tam">1,8 L</td><td class="num">25 s</td><td class="num">288</td><td class="num">127 mil</td><td class="num">268 cm³</td><td class="num">181</td><td class="num">1,53 kg</td><td class="num">1,44 kg</td></tr>
+          <tr><td class="tam">2,4 L</td><td class="num">29 s</td><td class="num">248</td><td class="num">109 mil</td><td class="num">357 cm³</td><td class="num">206</td><td class="num">2,04 kg</td><td class="num">1,92 kg</td></tr>
         </tbody>
       </table>
     </div>
@@ -600,7 +603,7 @@
       </div>
       <div class="nota">
         <h3>O 2,4 L é o gargalo do kit</h3>
-        <p>Se a linha for vendida em conjunto, ele dita o ritmo — o argumento técnico para as 4 cavidades. E com L/t de 224 está no limite de preenchimento: pede câmara quente com dois pontos de injeção, ou parede de 1,5 mm. Definir no Moldflow.</p>
+        <p>Se a linha for vendida em conjunto, ele dita o ritmo — o argumento técnico para as 4 cavidades. E com L/t de 206 está mais folgado que os 224 da revisão 14, pelo pote ter ficado mais baixo — está no limite de preenchimento: pede câmara quente com dois pontos de injeção, ou parede de 1,5 mm. Definir no Moldflow.</p>
       </div>
       <div class="nota">
         <h3>6 ferramentas, âncora de USD 47.100</h3>
@@ -615,15 +618,16 @@
 
     <div class="tabela-wrap">
       <table>
-        <thead><tr><th>Caixa master</th><th>Como está (passo 60)</th><th>Com passo 54,0</th></tr></thead>
+        <thead><tr><th>Caixa master</th><th>Revisão 14 (passo 60)</th><th>Revisão 15 (passo 54,0)</th></tr></thead>
         <tbody>
-          <tr><td>Módulo de cubagem</td><td class="num">148,06 × 89,47 mm</td><td class="num">148,07 × 92,80 mm</td></tr>
+          <tr><td>Módulo de cubagem</td><td class="num">148,06 × 89,47 mm</td><td class="num">148,67 × 98,00 mm</td></tr>
           <tr><td>Arranjo</td><td class="num">3 × 2 × 4 = 24 potes</td><td class="num">3 × 2 × 5 = 30 módulos</td></tr>
+          <tr><td>Vão interno da caixa</td><td class="num">—</td><td class="num">448 × 198 × 274 mm</td></tr>
           <tr class="destaque"><td>Capacidade por caixa</td><td class="num">14,4 L</td><td class="num"><strong>18,0 L</strong></td></tr>
-          <tr><td>Ocupação do volume</td><td class="num">52%</td><td class="num"><strong>65%</strong></td></tr>
-          <tr><td>Sobra em comprimento</td><td class="num">15,8 mm</td><td class="num">—</td></tr>
-          <tr><td>Sobra em largura</td><td class="num">31,1 mm</td><td class="num">—</td></tr>
-          <tr><td>Sobra em altura</td><td class="num">44,0 mm</td><td class="num">—</td></tr>
+          <tr><td>Ocupação (vão interno)</td><td class="num">—</td><td class="num"><strong>74%</strong></td></tr>
+          <tr><td>Ocupação (volume externo)</td><td class="num">52%</td><td class="num"><strong>65%</strong></td></tr>
+          <tr class="destaque"><td>Sobra nos três eixos</td><td class="num">15,8 / 31,1 / 44,0 mm</td><td class="num"><strong>0,00 / 0,00 / 0,00</strong></td></tr>
+          <tr><td>Folga de manuseio</td><td class="num">—</td><td class="num">2,0 mm por eixo</td></tr>
           <tr><td>Caixas por palete PBR</td><td class="num">10 × 6 = 60</td><td class="num">10 × 6 = 60</td></tr>
         </tbody>
       </table>
@@ -631,20 +635,20 @@
 
     <div class="veredito" style="margin-top:26px">
       <span class="status s-alerta">Decisão em aberto</span>
-      <h3>Os 44 mm perdidos na altura são aritmética, não desenho</h3>
-      <p>A álgebra modular já resolve a altura de graça: pilha de <em>S</em> módulos tem altura <code>S × passo + 2,00</code>, seja ela um pote de 4 módulos, dois de 2 ou quatro de 1. Basta a altura útil da caixa ser um número inteiro de módulos mais 2,00 e <strong>qualquer mix fecha exato</strong> — nenhum pote de parede reta sem o dente modular tem isso. O problema é que a altura útil é 284 mm e <strong>284 não é múltiplo de 60</strong>. Com passo 54,0 ela fecha, a escada de capacidades <strong>não muda</strong> (600/1200/1800/2400 continua), o curso de abertura do maior <em>cai</em> de 532 para 480 mm — e o preço é a largura subir de 84,3 para 92,8, deixando o painel da boca <strong>1,33× mais flexível</strong>, que piora o risco aberto do protótipo. Detalhe em <code>calculo-cubagem.py</code>.</p>
+      <h3>Os 44 mm que se perdiam na altura eram aritmética, não desenho</h3>
+      <p>A álgebra modular já resolve a altura de graça: pilha de <em>S</em> módulos tem altura <code>S × passo + 2,00</code>, seja ela um pote de 4 módulos, dois de 2 ou quatro de 1. Basta a altura útil da caixa ser um número inteiro de módulos mais 2,00 e <strong>qualquer mix fecha exato</strong> — nenhum pote de parede reta sem o dente modular tem isso. O problema era que a altura útil é 270 mm e <strong>270 não é múltiplo de 60</strong>. Com <strong>passo 54,0</strong> ela fecha, e a sobra nos três eixos virou <strong>zero</strong> — o que resta entre produto e papelão são os 2,0 mm/eixo de folga de manuseio, de propósito: produto que entra sem folga também não sai. A escada de capacidades <strong>não mudou</strong>, e o curso de abertura do maior <em>caiu</em> de 532 para 480 mm, o que torna o 2,4 L mais fácil de moldar que antes. O preço é a largura subir de 84,3 para 92,8, deixando o painel da boca <strong>1,34× mais flexível</strong> — e esse é o risco aberto do protótipo. A chapa de 6,0 mm/lado é a cota a confirmar no desenho do fornecedor: a linha aguenta de 5,5 a 6,5 e só quebra em 7,0. Detalhe em <code>calculo-cubagem.py</code>.</p>
     </div>
 
     <div class="tabela-wrap" style="margin-top:26px">
       <table>
         <thead><tr><th>Lâmina de rótulo IML</th><th>600 ml</th><th>1,2 L</th><th>1,8 L</th><th>2,4 L</th></tr></thead>
         <tbody>
-          <tr><td>Altura da lâmina</td><td class="num">50,0</td><td class="num">110,0</td><td class="num">170,0</td><td class="num"><strong>230,0</strong></td></tr>
-          <tr><td>Comprimento, borda de cima</td><td class="num">426,2</td><td class="num">426,2</td><td class="num">426,2</td><td class="num"><strong>426,2</strong></td></tr>
-          <tr><td>Comprimento, borda de baixo</td><td class="num">423,5</td><td class="num">420,2</td><td class="num">416,9</td><td class="num"><strong>413,6</strong></td></tr>
-          <tr class="destaque"><td>Diferença entre as bordas</td><td class="num">2,7</td><td class="num">6,0</td><td class="num">9,3</td><td class="num"><strong>12,6</strong></td></tr>
-          <tr><td>Conicidade na janela</td><td class="num">0,61%</td><td class="num">1,36%</td><td class="num">2,10%</td><td class="num"><strong>2,85%</strong></td></tr>
-          <tr><td>Canto de baixo</td><td class="num">R6,37</td><td class="num">R5,84</td><td class="num">R5,32</td><td class="num"><strong>R4,80</strong></td></tr>
+          <tr><td>Altura da lâmina</td><td class="num">44,0</td><td class="num">98,0</td><td class="num">152,0</td><td class="num"><strong>206,0</strong></td></tr>
+          <tr><td>Comprimento, borda de cima</td><td class="num">444,2</td><td class="num">444,2</td><td class="num">444,2</td><td class="num"><strong>444,2</strong></td></tr>
+          <tr><td>Comprimento, borda de baixo</td><td class="num">441,7</td><td class="num">438,8</td><td class="num">435,8</td><td class="num"><strong>432,9</strong></td></tr>
+          <tr class="destaque"><td>Diferença entre as bordas</td><td class="num">2,4</td><td class="num">5,4</td><td class="num">8,3</td><td class="num"><strong>11,3</strong></td></tr>
+          <tr><td>Conicidade na janela</td><td class="num">0,54%</td><td class="num">1,21%</td><td class="num">1,87%</td><td class="num"><strong>2,54%</strong></td></tr>
+          <tr><td>Canto de baixo</td><td class="num">R6,37</td><td class="num">R5,90</td><td class="num">R5,42</td><td class="num"><strong>R4,95</strong></td></tr>
         </tbody>
       </table>
     </div>
@@ -652,7 +656,7 @@
     <div class="notas" style="margin-top:26px">
       <div class="nota">
         <h3>A lâmina não é retângulo — e os painéis são</h3>
-        <p>Com 0,5°/lado de saída o perímetro muda com a altura: no 2,4 L a borda de cima tem <strong>12,6 mm a mais</strong> que a de baixo. Cortar retângulo no perímetro médio deixa 6,3 mm faltando em cima e 6,3 sobrando embaixo — enruga de um lado e abre fenda do outro. O corte certo é <strong>setor de coroa</strong>: raio interno 7.543 mm, externo 7.773, ângulo <strong>3,14°</strong>. Mas há um atalho: deslocar a seção para dentro em <em>d</em> tira 2<em>d</em> do lado <em>e</em> tira <em>d</em> do raio, logo <strong>(L − 2R) é constante</strong>. Toda a variação vive nos quatro cantos, e por isso <strong>painel colado em face plana é retângulo exato</strong>: 127,46 e 64,27 mm de largura, <em>iguais nos quatro tamanhos</em>. Só a altura muda.</p>
+        <p>Com 0,5°/lado de saída o perímetro muda com a altura: no 2,4 L a borda de cima tem <strong>11,3 mm a mais</strong> que a de baixo. Cortar retângulo no perímetro médio deixa 5,6 mm faltando em cima e 5,6 sobrando embaixo — enruga de um lado e abre fenda do outro. O corte certo é <strong>setor de coroa</strong>: raio interno 7.894 mm, externo 8.100, ângulo <strong>3,14°</strong>. Mas há um atalho: deslocar a seção para dentro em <em>d</em> tira 2<em>d</em> do lado <em>e</em> tira <em>d</em> do raio, logo <strong>(L − 2R) é constante</strong>. Toda a variação vive nos quatro cantos, e por isso <strong>painel colado em face plana é retângulo exato</strong>: 128,07 e 72,80 mm de largura, <em>iguais nos quatro tamanhos</em>. Só a altura muda.</p>
       </div>
       <div class="nota">
         <h3>O ângulo de 3,14° não depende do pote</h3>
@@ -661,7 +665,7 @@
       <div class="nota">
         <span class="status s-alerta">Não resolvido</span>
         <h3>O que o rótulo cobra do molde</h3>
-        <p>A lâmina <strong>entra na parede</strong>: com 70 µm de rótulo numa parede de 1,40, o PP escoa em <strong>1,33 mm</strong> e o L/t do 2,4 L sobe de 223 para <strong>235</strong> — e ele já era o mais difícil de encher. O rótulo também <strong>isola</strong> a face da cavidade, que esfria mais devagar e puxa a peça; volta inteira se equilibra, painel só na frente não. E o canto de <strong>baixo é R4,80</strong>: a lâmina dobra nesse raio sem reclamar, mas segurar por vácuo em raio menor que 5 mm é onde o rótulo levanta e vinca. Faltam duas definições que o rótulo depende: <strong>posição do ponto de injeção</strong> e <strong>linha de fechamento</strong> — a lâmina não pode cruzar nenhuma das duas.</p>
+        <p>A lâmina <strong>entra na parede</strong>: com 70 µm de rótulo numa parede de 1,40, o PP escoa em <strong>1,33 mm</strong> e o L/t do 2,4 L sobe de 206 para <strong>217</strong> — e ele já era o mais difícil de encher. O rótulo também <strong>isola</strong> a face da cavidade, que esfria mais devagar e puxa a peça; volta inteira se equilibra, painel só na frente não. E o canto de <strong>baixo é R4,95</strong>: a lâmina dobra nesse raio sem reclamar, mas segurar por vácuo em raio menor que 5 mm é onde o rótulo levanta e vinca. Faltam duas definições que o rótulo depende: <strong>posição do ponto de injeção</strong> e <strong>linha de fechamento</strong> — a lâmina não pode cruzar nenhuma das duas.</p>
       </div>
     </div>
   </section>
@@ -673,7 +677,7 @@
         <thead><tr><th>Ação</th><th>Responsável</th><th>Trava</th></tr></thead>
         <tbody>
           <tr><td>Confirmar a saída de 0,5° com o design</td><td class="num">Produto + Engenharia</td><td class="num">aninhamento no frete</td></tr>
-          <tr><td>Aprovar o footprint de 147,5 × 84,3 (era 153,7 × 87,8)</td><td class="num">Produto</td><td class="num">tudo abaixo depende disso</td></tr>
+          <tr><td>Aprovar o footprint de 148,1 × 92,8, que veio da caixa master</td><td class="num">Produto</td><td class="num">tudo abaixo depende disso</td></tr>
           <tr><td>Fechar a decisão da tampa: PP + silicone</td><td class="num">Produto</td><td class="num">molde e suprimentos</td></tr>
           <tr><td>Cotar o perfil em U de silicone (2,80 × 3,10 mm) com o extrusor</td><td class="num">Suprimentos</td><td class="num">é a peça nova da linha</td></tr>
           <tr><td>Preencher a ficha das 46 injetoras</td><td class="num">Manutenção / PCP</td><td class="num">molde do 2,4 L</td></tr>
