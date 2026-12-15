@@ -610,7 +610,64 @@
   </section>
 
   <section>
-    <div class="section-head"><span class="n">07</span><h2>Próximos passos</h2></div>
+    <div class="section-head"><span class="n">07</span><h2>Embalagem e rótulo</h2></div>
+    <p class="lede">A caixa master da <strong>Natura/Avon</strong> — 460 × 210 × 286 mm — deixa de ser consequência do produto e passa a ser <strong>cota de entrada</strong> dele. E o rótulo é IML, o que amarra a janela dele à parte de seção constante do corpo.</p>
+
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Caixa master</th><th>Como está (passo 60)</th><th>Com passo 54,0</th></tr></thead>
+        <tbody>
+          <tr><td>Módulo de cubagem</td><td class="num">148,06 × 89,47 mm</td><td class="num">148,07 × 92,80 mm</td></tr>
+          <tr><td>Arranjo</td><td class="num">3 × 2 × 4 = 24 potes</td><td class="num">3 × 2 × 5 = 30 módulos</td></tr>
+          <tr class="destaque"><td>Capacidade por caixa</td><td class="num">14,4 L</td><td class="num"><strong>18,0 L</strong></td></tr>
+          <tr><td>Ocupação do volume</td><td class="num">52%</td><td class="num"><strong>65%</strong></td></tr>
+          <tr><td>Sobra em comprimento</td><td class="num">15,8 mm</td><td class="num">—</td></tr>
+          <tr><td>Sobra em largura</td><td class="num">31,1 mm</td><td class="num">—</td></tr>
+          <tr><td>Sobra em altura</td><td class="num">44,0 mm</td><td class="num">—</td></tr>
+          <tr><td>Caixas por palete PBR</td><td class="num">10 × 6 = 60</td><td class="num">10 × 6 = 60</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="veredito" style="margin-top:26px">
+      <span class="status s-alerta">Decisão em aberto</span>
+      <h3>Os 44 mm perdidos na altura são aritmética, não desenho</h3>
+      <p>A álgebra modular já resolve a altura de graça: pilha de <em>S</em> módulos tem altura <code>S × passo + 2,00</code>, seja ela um pote de 4 módulos, dois de 2 ou quatro de 1. Basta a altura útil da caixa ser um número inteiro de módulos mais 2,00 e <strong>qualquer mix fecha exato</strong> — nenhum pote de parede reta sem o dente modular tem isso. O problema é que a altura útil é 284 mm e <strong>284 não é múltiplo de 60</strong>. Com passo 54,0 ela fecha, a escada de capacidades <strong>não muda</strong> (600/1200/1800/2400 continua), o curso de abertura do maior <em>cai</em> de 532 para 480 mm — e o preço é a largura subir de 84,3 para 92,8, deixando o painel da boca <strong>1,33× mais flexível</strong>, que piora o risco aberto do protótipo. Detalhe em <code>calculo-cubagem.py</code>.</p>
+    </div>
+
+    <div class="tabela-wrap" style="margin-top:26px">
+      <table>
+        <thead><tr><th>Lâmina de rótulo IML</th><th>600 ml</th><th>1,2 L</th><th>1,8 L</th><th>2,4 L</th></tr></thead>
+        <tbody>
+          <tr><td>Altura da lâmina</td><td class="num">50,0</td><td class="num">110,0</td><td class="num">170,0</td><td class="num"><strong>230,0</strong></td></tr>
+          <tr><td>Comprimento, borda de cima</td><td class="num">426,2</td><td class="num">426,2</td><td class="num">426,2</td><td class="num"><strong>426,2</strong></td></tr>
+          <tr><td>Comprimento, borda de baixo</td><td class="num">423,5</td><td class="num">420,2</td><td class="num">416,9</td><td class="num"><strong>413,6</strong></td></tr>
+          <tr class="destaque"><td>Diferença entre as bordas</td><td class="num">2,7</td><td class="num">6,0</td><td class="num">9,3</td><td class="num"><strong>12,6</strong></td></tr>
+          <tr><td>Conicidade na janela</td><td class="num">0,61%</td><td class="num">1,36%</td><td class="num">2,10%</td><td class="num"><strong>2,85%</strong></td></tr>
+          <tr><td>Canto de baixo</td><td class="num">R6,37</td><td class="num">R5,84</td><td class="num">R5,32</td><td class="num"><strong>R4,80</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notas" style="margin-top:26px">
+      <div class="nota">
+        <h3>A lâmina não é retângulo — e os painéis são</h3>
+        <p>Com 0,5°/lado de saída o perímetro muda com a altura: no 2,4 L a borda de cima tem <strong>12,6 mm a mais</strong> que a de baixo. Cortar retângulo no perímetro médio deixa 6,3 mm faltando em cima e 6,3 sobrando embaixo — enruga de um lado e abre fenda do outro. O corte certo é <strong>setor de coroa</strong>: raio interno 7.543 mm, externo 7.773, ângulo <strong>3,14°</strong>. Mas há um atalho: deslocar a seção para dentro em <em>d</em> tira 2<em>d</em> do lado <em>e</em> tira <em>d</em> do raio, logo <strong>(L − 2R) é constante</strong>. Toda a variação vive nos quatro cantos, e por isso <strong>painel colado em face plana é retângulo exato</strong>: 127,46 e 64,27 mm de largura, <em>iguais nos quatro tamanhos</em>. Só a altura muda.</p>
+      </div>
+      <div class="nota">
+        <h3>O ângulo de 3,14° não depende do pote</h3>
+        <p>Ele é <code>2π · tan(0,5°)</code> — sai só da saída de extração. Vale para o 600 ml e para o 2,4 L igual. Quem muda com a altura é <em>quanto</em> daquele ângulo a lâmina usa, e portanto a diferença entre as bordas.</p>
+      </div>
+      <div class="nota">
+        <span class="status s-alerta">Não resolvido</span>
+        <h3>O que o rótulo cobra do molde</h3>
+        <p>A lâmina <strong>entra na parede</strong>: com 70 µm de rótulo numa parede de 1,40, o PP escoa em <strong>1,33 mm</strong> e o L/t do 2,4 L sobe de 223 para <strong>235</strong> — e ele já era o mais difícil de encher. O rótulo também <strong>isola</strong> a face da cavidade, que esfria mais devagar e puxa a peça; volta inteira se equilibra, painel só na frente não. E o canto de <strong>baixo é R4,80</strong>: a lâmina dobra nesse raio sem reclamar, mas segurar por vácuo em raio menor que 5 mm é onde o rótulo levanta e vinca. Faltam duas definições que o rótulo depende: <strong>posição do ponto de injeção</strong> e <strong>linha de fechamento</strong> — a lâmina não pode cruzar nenhuma das duas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="n">08</span><h2>Próximos passos</h2></div>
     <div class="tabela-wrap">
       <table>
         <thead><tr><th>Ação</th><th>Responsável</th><th>Trava</th></tr></thead>
