@@ -5,3 +5,8 @@ __pycache__/
 # gera-html-projetista.py. A lib fica versionada (vendor/) para o build nao
 # depender de rede; o arquivo gerado, nao.
 projeto-potes-modulares.html
+
+# o pacote do projetista: HTML + STL + LEIA-ME, montado por
+# gera-pacote-projetista.py. Tudo o que esta dentro ja e versionado
+# (ou refeito por script), entao o .zip nao precisa entrar.
+projeto-115-potes-modulares.zip

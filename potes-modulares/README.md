@@ -1488,6 +1488,33 @@ não vale 400 kB de woff2 embutido: o que o projetista precisa ler são os núme
 O HTML gerado está no `.gitignore` (artefato de build, 1 s para refazer); a lib fica
 versionada em `vendor/` para o build não depender de rede.
 
+### 16.1 O pacote, para mandar de uma vez
+
+```
+python3 gera-pacote-projetista.py    # -> projeto-115-potes-modulares.zip (~437 kB)
+```
+
+Um `.zip` só, com o HTML, as dez malhas em `stl/` e um `LEIA-ME.txt`. Ele refaz o
+HTML sozinho se estiver faltando ou mais velho que o visualizador, confere que as
+dez malhas existem e aborta se alguma tiver volume não positivo.
+
+O LEIA-ME **não é escrito à mão**. Os pesos e as medidas máximas saem do **volume
+assinado e da caixa envolvente de cada STL que entra no pacote** — lidos ali na
+hora, com `struct`, sem trimesh. É a mesma regra do resto do projeto (número
+digitado em documento diverge na revisão seguinte), com um ganho a mais: o peso
+que o projetista lê é o peso do arquivo que ele abriu, não o de uma conta
+paralela. A diferença entre o peso medido e o analítico do `calculo-modular.py`
+fica em 0,6 % no 2,4 L (139,6 g contra 140,4) — é a discretização dos arcos de
+canto da malha, e vale como aferição dos dois.
+
+O resto do texto vem dos módulos: a escada de `linha()`, as cotas que mandam de
+`calculo-modular` e `calculo-bocal`, a caixa de `CX_EXT`/`CHAPA`, a lâmina de
+`calculo-rotulo.lamina(4)`. Fecha com o que **não** está na malha e o que ainda
+está em aberto, para o projetista não descobrir isso na terceira conversa.
+
+O zip também está no `.gitignore`: tudo o que vai dentro dele já é versionado ou
+refeito por script.
+
 ---
 
 ## 17. A tampa de bocal, como ficou
